@@ -14,6 +14,7 @@ Stack: Next.js (App Router) + TypeScript + Tailwind, Supabase, Vercel.
 - `src/app/login/`: halaman dan action login
 - `src/proxy.ts`: pemeriksaan login sebelum halaman dibuka
 - `src/lib/flow/`: logika Flow. Perhitungan (`summary.ts`) dan validasi (`input.ts`) terpisah dari database (`queries.ts`), supaya mudah dites
+- `src/lib/flow/recurring.ts`, `target.ts`, `insights.ts`: usulan biaya tetap, perkiraan target, dan data grafik, semuanya tanpa database
 - `src/lib/stash/`: logika Stash. `text.ts` tanpa database, `queries.ts` membaca database
 - `src/lib/rhythm/`: logika Rhythm. `periods.ts` (hari, minggu, bulan) dan `tasks.ts` tanpa database, `queries.ts` membaca database
 - `src/lib/rhythm/routines.ts`: jadwal, status, dan streak rutinitas tanpa database, `routine-queries.ts` membaca database

@@ -2,7 +2,7 @@
 
 Setiap versi harus bisa dipakai sehari-hari. Urutan boleh berubah setelah ada pengalaman memakai.
 
-**Sekarang:** 0.5.1 sudah online.. Berikutnya 0.6 (grafik, target tabungan, templat biaya tetap).
+**Sekarang:** 0.5.1 sudah online. 0.6 dicoba di branch `flow-insights` sebelum digabung ke `main`.
 
 | Versi | Isi | Selesai jika |
 |---|---|---|

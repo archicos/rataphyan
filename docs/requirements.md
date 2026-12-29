@@ -21,7 +21,7 @@ Nama fitur: **Flow** (keuangan), **Rhythm** (tugas), **Stash** (catatan). Nama f
 ### Perilaku
 - Setiap transaksi dicatat sendiri. Wajib: nominal dan pos. Tanggal otomatis hari ini. Subkategori dan catatan opsional.
 - Jika lupa mencatat, pengguna boleh memasukkan satu transaksi gabungan untuk beberapa hari, dengan tanda "gabungan".
-- Biaya tetap bulanan disimpan sebagai templat. Aplikasi mengusulkannya tiap bulan dan pengguna cukup mengonfirmasi.
+- Biaya tetap bulanan disimpan sebagai templat, juga untuk pemasukan dan setoran tabungan. Aplikasi mengusulkannya tiap bulan, lalu pengguna mencatat (nominal dan tanggal bisa diubah) atau melewatinya. Tidak pernah dicatat otomatis, supaya tagihan yang belum dibayar tidak terlihat lunas. Satu templat hanya bisa dicatat sekali per bulan, dan usulannya muncul lagi jika transaksinya dihapus.
 - Satu biaya hanya boleh masuk satu pos, supaya tidak terhitung dua kali.
 - Alokasi dan pemasukan rencana berlaku mulai bulan yang dipilih sampai diubah lagi. Bulan sebelumnya tidak berubah.
 - Pos diarsipkan mulai bulan tertentu. Pos hanya bisa dihapus jika belum punya transaksi.
@@ -32,10 +32,12 @@ Nama fitur: **Flow** (keuangan), **Rhythm** (tugas), **Stash** (catatan). Nama f
 - Pos pengeluaran: selisih positif berarti boros. Pos tabungan: selisih negatif berarti kurang menabung. Warna mengikuti arti ini, bukan tanda angkanya. Kekurangan tabungan baru dinilai setelah bulannya selesai.
 - Selama bulan berjalan, yang ditonjolkan adalah sisa uang per pos.
 - Grafik batang per pos: alokasi dan realisasi berdampingan. Pos dengan kelebihan terbesar ditampilkan paling atas.
+- Grafik selisih per pos untuk enam bulan terakhir yang sudah selesai. Bulan tanpa catatan dikosongkan. Pos yang paling sering meleset di atas.
 
 ### Target
 - Progres = saldo awal + setoran - penarikan.
-- Tampilkan kebutuhan per bulan sampai tenggat dan perkiraan tanggal tercapai dengan laju sekarang.
+- Perkiraan memakai alokasi bulanan pos tabungannya, bukan rata-rata setoran. Tampilkan jumlah saat tenggat, bulan tercapai, dan kebutuhan per bulan sampai tenggat.
+- Satu pos tabungan hanya mengisi satu target di rentang waktu yang sama, supaya setorannya tidak dihitung dua kali.
 - Target boleh lebih besar daripada kemampuan menabung. Aplikasi tidak menolak target seperti itu dan tidak meminta alokasi diubah.
 
 ### Target yang tidak tercapai

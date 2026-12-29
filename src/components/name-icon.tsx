@@ -26,7 +26,7 @@ const icons: [RegExp, LucideIcon][] = [
   [/course|kursus|kuliah/i, GraduationCap],
   [/belajar|baca|buku/i, BookOpen],
   [/invest|saham/i, TrendingUp],
-  [/tabung|dana darurat/i, PiggyBank],
+  [/tabung|setor|dana darurat/i, PiggyBank],
   [/kartu kredit|cicilan/i, CreditCard],
   [/ibadah|doa|sholat|salat|gereja|masjid|ngaji/i, Landmark],
   [/mandi/i, Bath],

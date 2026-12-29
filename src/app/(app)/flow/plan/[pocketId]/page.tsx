@@ -93,7 +93,7 @@ export default async function PocketPage(props: PageProps<"/flow/plan/[pocketId]
           >
             Hapus pos
           </ActionButton>
-          <p className="text-sm text-muted">Hanya bisa jika pos belum punya transaksi.</p>
+          <p className="text-sm text-muted">Hanya bisa jika pos belum dipakai transaksi, biaya tetap, atau target.</p>
         </div>
       </section>
     </>

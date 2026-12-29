@@ -36,3 +36,27 @@ export const typeLabels: Record<TransactionType, string> = {
 /** Jenis pos yang cocok untuk suatu jenis transaksi. Null untuk pemasukan. */
 export const pocketKindFor = (type: TransactionType): PocketKind | null =>
   type === "income" ? null : type === "expense" ? "spending" : "saving";
+
+export type RecurringType = Exclude<TransactionType, "saving_out">;
+export type RecurringItem = {
+  id: string;
+  name: string;
+  type: RecurringType;
+  amount: number;
+  pocket_id: string | null;
+  subcategory_id: string | null;
+  day: number;
+  start_month: string;
+};
+/** `transaction_id` null berarti dilewati. */
+export type RecurringEntry = { item_id: string; month: string; transaction_id: string | null };
+
+export type SavingsTarget = {
+  id: string;
+  name: string;
+  pocket_id: string;
+  amount: number;
+  opening_balance: number;
+  start_date: string;
+  deadline: string;
+};

@@ -3,6 +3,12 @@
 Halaman Versions di aplikasi membaca file ini. Format setiap versi:
 judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 
+## 0.6.0 - 2026-12-29
+- Biaya tetap yang diusulkan setiap bulan, lalu dicatat atau dilewati
+- Target tabungan dengan perkiraan jumlah saat tenggat dan waktu tercapainya
+- Target yang tidak tercapai tetap tersimpan, dan bisa diperpanjang atau dilanjutkan
+- Grafik alokasi dan realisasi per pos, dan selisih enam bulan terakhir
+
 ## 0.5.1 - 2026-12-29
 - Tampilan baru: warna khas untuk Flow, Rhythm, dan Stash, dalam mode terang dan gelap
 - Home menampilkan sisa uang bulan ini, rencana hari ini, dan isi Inbox

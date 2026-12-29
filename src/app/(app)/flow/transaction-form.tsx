@@ -1,22 +1,15 @@
 "use client";
 
-import { ArrowDownLeft, ArrowUpRight, PiggyBank, Undo2 } from "lucide-react";
 import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { MoneyInput } from "@/components/money-input";
-import { NameIcon } from "@/components/name-icon";
-import { chip, field, primaryButton, secondaryButton } from "@/components/ui";
-import {
-  pocketKindFor,
-  typeLabels,
-  type Pocket,
-  type Transaction,
-  type TransactionType,
-} from "@/lib/flow/types";
+import { field, primaryButton, secondaryButton } from "@/components/ui";
+import { typeLabels, type Pocket, type Transaction, type TransactionType } from "@/lib/flow/types";
 import { groupDigits } from "@/lib/money";
 import { saveTransaction } from "./actions";
+import { PocketFields, TypeField } from "./pocket-fields";
 
-const typeIcons = { expense: ArrowUpRight, income: ArrowDownLeft, saving_in: PiggyBank, saving_out: Undo2 };
+const types = Object.keys(typeLabels) as TransactionType[];
 
 type Values = Omit<Transaction, "id" | "amount"> & { id: string | null; amount: number | null };
 
@@ -30,37 +23,9 @@ export function TransactionForm({ initial, pockets }: { initial: Values; pockets
   const [note, setNote] = useState(initial.note);
   const [combined, setCombined] = useState(initial.is_combined);
 
-  const kind = pocketKindFor(type);
-  const choices = pockets.filter((pocket) => pocket.kind === kind);
-  const pocket = choices.find((item) => item.id === pocketId);
-  const subcategories = pocket?.subcategories.filter(
-    (item) => !item.archived || item.id === initial.subcategory_id,
-  );
-
   return (
     <ActionForm action={action} className="mt-6 max-w-xl space-y-6">
-      <fieldset>
-        <legend className="text-sm font-medium">Jenis</legend>
-        <div className="mt-1.5 flex flex-wrap gap-2">
-          {(Object.keys(typeLabels) as TransactionType[]).map((value) => {
-            const Icon = typeIcons[value];
-            return (
-            <label key={value} className={chip}>
-              <input
-                type="radio"
-                name="type"
-                value={value}
-                checked={type === value}
-                onChange={() => setType(value)}
-                className="sr-only"
-              />
-              <Icon aria-hidden="true" className="size-4" />
-              <span>{typeLabels[value]}</span>
-            </label>
-            );
-          })}
-        </div>
-      </fieldset>
+      <TypeField types={types} value={type} onChange={setType} />
 
       <label className="block text-sm font-medium">
         Nominal (Rp)
@@ -74,57 +39,17 @@ export function TransactionForm({ initial, pockets }: { initial: Values; pockets
         />
       </label>
 
-      {kind && (
-        <fieldset>
-          <legend className="text-sm font-medium">Pos</legend>
-          {choices.length ? (
-            <div className="mt-1.5 flex flex-wrap gap-2">
-              {choices.map((item) => (
-                <label key={item.id} className={chip}>
-                  <input
-                    type="radio"
-                    name="pocket"
-                    value={item.id}
-                    checked={pocketId === item.id}
-                    onChange={() => {
-                      setPocketId(item.id);
-                      setSubcategoryId("");
-                    }}
-                    required
-                    className="sr-only"
-                  />
-                  <NameIcon name={item.name} className="size-4" />
-                  <span>{item.name}</span>
-                </label>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-1.5 text-muted">
-              Belum ada pos {kind === "saving" ? "tabungan" : "pengeluaran"}. Buat dulu di Atur
-              alokasi.
-            </p>
-          )}
-        </fieldset>
-      )}
-
-      {subcategories && subcategories.length > 0 && (
-        <label className="block text-sm font-medium">
-          Subkategori (opsional)
-          <select
-            name="subcategory"
-            value={subcategoryId}
-            onChange={(event) => setSubcategoryId(event.target.value)}
-            className={`${field} mt-1.5`}
-          >
-            <option value="">Tidak dipilih</option>
-            {subcategories.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <PocketFields
+        type={type}
+        pockets={pockets}
+        pocketId={pocketId}
+        subcategoryId={subcategoryId}
+        keepSubcategoryId={initial.subcategory_id}
+        onChange={(pocket, subcategory) => {
+          setPocketId(pocket);
+          setSubcategoryId(subcategory);
+        }}
+      />
 
       <label className="block text-sm font-medium">
         Tanggal

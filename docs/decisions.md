@@ -41,3 +41,6 @@ Konsekuensi: paket gratis Supabase tidak menyediakan backup yang bisa diunduh, d
 
 ## 10. Satu warna per fitur
 Flow hijau, Rhythm indigo, Stash oranye. Komponen memakai token `accent`, dan `data-feature` menentukan warnanya, jadi komponen bersama tidak perlu tahu sedang dipakai di fitur mana. Merah hanya untuk kelebihan pengeluaran, kesalahan, dan penghapusan. Ikon dipilih dari kata dalam nama pos atau rutinitas (`name-icon.tsx`), bukan disimpan di database.
+
+## 11. Grafik tanpa pustaka
+Tiga grafik dibuat dengan HTML dan SVG biasa. Bentuknya sederhana, warnanya mengikuti token aplikasi, dan HP tidak perlu mengunduh pustaka grafik. Semua angka juga tersedia sebagai teks atau tabel. Pustaka dipertimbangkan lagi jika bentuk grafiknya bertambah rumit.

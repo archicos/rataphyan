@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
-import { Download, ReceiptText, Settings2, Wallet } from "lucide-react";
+import { CalendarClock, ChartColumn, Download, ReceiptText, Settings2, Target, Wallet } from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 import { MonthNav } from "@/components/month-nav";
 import { IconBadge, NameIcon } from "@/components/name-icon";
-import { heading, listCard, primaryButton, textLink } from "@/components/ui";
+import { chipLink, heading, listCard, primaryButton, textLink } from "@/components/ui";
 import { formatDate, isMonth, monthOf, today } from "@/lib/dates";
-import { getPlan, getTransactions } from "@/lib/flow/queries";
+import { getPlan, getRecurringEntries, getRecurringItems, getTransactions } from "@/lib/flow/queries";
+import { suggestions } from "@/lib/flow/recurring";
 import { summarize } from "@/lib/flow/summary";
 import { typeLabels, type Transaction } from "@/lib/flow/types";
 import { formatRupiah } from "@/lib/money";
 import { MonthHero } from "./month-hero";
 import { PocketRow } from "./pocket-row";
+import { RecurringSection } from "./recurring-section";
+import { loadTargets } from "./targets/load";
+import { TargetCard } from "./targets/target-card";
 
 export const metadata: Metadata = { title: "Flow" };
 
 export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
   const params = await searchParams;
-  const currentMonth = monthOf(today());
+  const date = today();
+  const currentMonth = monthOf(date);
   const month =
     typeof params.month === "string" && isMonth(params.month) ? params.month : currentMonth;
 
-  const [plan, transactions] = await Promise.all([getPlan(month), getTransactions(month)]);
+  const [plan, transactions, items, entries, targets] = await Promise.all([
+    getPlan(month),
+    getTransactions(month),
+    getRecurringItems(),
+    getRecurringEntries(month),
+    loadTargets(),
+  ]);
 
   if (!plan.pockets.length && !transactions.length) {
     return (
@@ -39,6 +50,14 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
   }
 
   const summary = summarize({ ...plan, month, transactions });
+  // Kemajuan target selalu sampai hari ini, jadi hanya tampil di bulan berjalan.
+  const running = month === currentMonth ? targets.filter(({ progress }) => !progress.closed) : [];
+  const links = [
+    { href: `/flow/charts?month=${month}`, name: "Grafik", icon: ChartColumn },
+    { href: "/flow/targets", name: "Target", icon: Target },
+    { href: "/flow/recurring", name: "Biaya tetap", icon: CalendarClock },
+    { href: `/flow/plan?month=${month}`, name: "Atur alokasi dan pos", icon: Settings2 },
+  ];
   const finished = month < currentMonth;
   const filter = plan.pockets.find((pocket) => pocket.id === params.pocket);
   const listed = filter ? transactions.filter((item) => item.pocket_id === filter.id) : transactions;
@@ -49,6 +68,19 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
       <div className="mt-3">
         <MonthHero summary={summary} />
       </div>
+      <nav aria-label="Menu Flow" className="mt-4 flex flex-wrap gap-2">
+        {links.map(({ href, name, icon: Icon }) => (
+          <Link key={name} href={href} className={chipLink(false)}>
+            <Icon aria-hidden="true" className="size-4 text-accent" />
+            {name}
+          </Link>
+        ))}
+      </nav>
+
+      <RecurringSection
+        month={month}
+        {...suggestions({ month, today: date, items, entries, pockets: plan.pockets })}
+      />
 
       {[
         { title: "Pos pengeluaran", rows: summary.spending },
@@ -73,12 +105,18 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
           ),
       )}
 
-      <p className="mt-4 text-sm">
-        <Link href={`/flow/plan?month=${month}`} className={`inline-flex items-center gap-2 py-1.5 ${textLink}`}>
-          <Settings2 aria-hidden="true" className="size-4" />
-          Atur alokasi dan pos
-        </Link>
-      </p>
+      {running.length > 0 && (
+        <section className="mt-8">
+          <h2 className="font-semibold">Target tabungan</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {running.map(({ target, progress }) => (
+              <li key={target.id}>
+                <TargetCard target={target} progress={progress} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section id="transaksi" className="mt-10 scroll-mt-4">
         <div className="flex items-baseline justify-between gap-4">

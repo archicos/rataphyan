@@ -3,7 +3,15 @@ import { requireUser } from "../auth";
 import { addMonths, firstDay } from "../dates";
 import { fetchAll } from "../supabase/fetch-all";
 import { createClient } from "../supabase/server";
-import type { Allocation, MonthPlan, Pocket, Transaction } from "./types";
+import type {
+  Allocation,
+  MonthPlan,
+  Pocket,
+  RecurringEntry,
+  RecurringItem,
+  SavingsTarget,
+  Transaction,
+} from "./types";
 
 const TRANSACTION_COLUMNS = "id,date,type,amount,pocket_id,subcategory_id,note,is_combined";
 
@@ -48,13 +56,14 @@ export async function getPlan(month: string) {
   return { pockets, allocations, plans };
 }
 
-/** Transaksi terbaru lebih dulu. Tanpa bulan, semua transaksi diambil. */
-export async function getTransactions(month?: string): Promise<Transaction[]> {
+/** Transaksi terbaru lebih dulu, dari `month` sampai `until`. Tanpa bulan, semua transaksi diambil. */
+export async function getTransactions(month?: string, until = month): Promise<Transaction[]> {
   await requireUser();
   const supabase = await createClient();
   return fetchAll<Transaction>((from, to) => {
     let query = supabase.from("transactions").select(TRANSACTION_COLUMNS);
-    if (month) query = query.gte("date", firstDay(month)).lt("date", firstDay(addMonths(month, 1)));
+    if (month) query = query.gte("date", firstDay(month));
+    if (until) query = query.lt("date", firstDay(addMonths(until, 1)));
     return query
       .order("date", { ascending: false })
       .order("created_at", { ascending: false })
@@ -73,4 +82,56 @@ export async function getTransaction(id: string): Promise<Transaction | null> {
     .maybeSingle();
   if (error) throw new Error(`Gagal membaca transaksi: ${error.message}`);
   return data as Transaction | null;
+}
+
+const RECURRING_COLUMNS = "id,name,type,amount,pocket_id,subcategory_id,day,start_month";
+
+export async function getRecurringItems(): Promise<RecurringItem[]> {
+  await requireUser();
+  const supabase = await createClient();
+  return fetchAll<RecurringItem>((from, to) =>
+    supabase.from("recurring_items").select(RECURRING_COLUMNS).order("day").order("created_at").order("id").range(from, to),
+  );
+}
+
+export async function getRecurringEntries(month: string): Promise<RecurringEntry[]> {
+  await requireUser();
+  const supabase = await createClient();
+  return fetchAll<RecurringEntry>((from, to) =>
+    supabase
+      .from("recurring_entries")
+      .select("item_id,month,transaction_id")
+      .eq("month", firstDay(month))
+      .order("item_id")
+      .range(from, to),
+  );
+}
+
+/** Target dengan tenggat terjauh lebih dulu. */
+export async function getTargets(): Promise<SavingsTarget[]> {
+  await requireUser();
+  const supabase = await createClient();
+  return fetchAll<SavingsTarget>((from, to) =>
+    supabase
+      .from("savings_targets")
+      .select("id,name,pocket_id,amount,opening_balance,start_date,deadline")
+      .order("deadline", { ascending: false })
+      .order("id")
+      .range(from, to),
+  );
+}
+
+/** Semua setoran dan penarikan tabungan. */
+export async function getSavings(): Promise<Transaction[]> {
+  await requireUser();
+  const supabase = await createClient();
+  return fetchAll<Transaction>((from, to) =>
+    supabase
+      .from("transactions")
+      .select(TRANSACTION_COLUMNS)
+      .in("type", ["saving_in", "saving_out"])
+      .order("date")
+      .order("id")
+      .range(from, to),
+  );
 }

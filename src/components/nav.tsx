@@ -12,6 +12,9 @@ const items = [
   { href: "/stash", label: "Stash", icon: Inbox },
 ];
 
+/** Hanya halaman Catat, bukan halaman lain yang berakhiran /new. */
+const isCapture = (pathname: string) => /^\/[a-z]+\/new$/.test(pathname);
+
 const featureOf = (pathname: string) =>
   ["flow", "rhythm", "stash"].find((name) => `${pathname}/`.startsWith(`/${name}/`));
 
@@ -39,9 +42,9 @@ export function Nav() {
         {items.map(({ href, label, icon: Icon }) => {
           const add = href === "/new";
           const active = add
-            ? pathname.endsWith("/new")
+            ? isCapture(pathname)
             : pathname === href ||
-              (href !== "/" && pathname.startsWith(`${href}/`) && !pathname.endsWith("/new"));
+              (href !== "/" && pathname.startsWith(`${href}/`) && !isCapture(pathname));
           return (
             <li key={href} className="flex-1">
               <Link

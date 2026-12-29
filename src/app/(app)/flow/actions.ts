@@ -3,11 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { firstDay, isMonth, monthOf } from "@/lib/dates";
-import { parseAllocation, parseTransaction } from "@/lib/flow/input";
+import { firstDay, isDate, isMonth, monthOf, today } from "@/lib/dates";
+import { parseAllocation, parseRecurring, parseTarget, parseTransaction } from "@/lib/flow/input";
 import { getPlan, getPockets } from "@/lib/flow/queries";
 import { effective, isActive } from "@/lib/flow/summary";
-import { NOT_SAVED, parseName, type FormState } from "@/lib/form";
+import { NOT_SAVED, parseName, text, type FormState } from "@/lib/form";
 import { parseRupiah } from "@/lib/money";
 import { createClient } from "@/lib/supabase/server";
 
@@ -142,7 +142,7 @@ export async function deletePocket(id: string): Promise<FormState> {
   const supabase = await connect();
   const { error } = await supabase.from("pockets").delete().eq("id", id);
   if (error?.code === "23503") {
-    return { error: "Pos ini sudah punya transaksi, jadi hanya bisa diarsipkan." };
+    return { error: "Pos ini sudah dipakai transaksi, biaya tetap, atau target, jadi hanya bisa diarsipkan." };
   }
   if (error) return { error: "Belum terhapus. Periksa koneksi, lalu coba lagi." };
   refresh();
@@ -169,4 +169,104 @@ export async function archiveSubcategory(id: string, archived: boolean): Promise
   if (error) return NOT_SAVED;
   refresh();
   return { saved: true };
+}
+
+// --- Biaya tetap ---
+
+const NOT_DELETED = { error: "Belum terhapus. Periksa koneksi, lalu coba lagi." };
+
+export async function saveRecurring(
+  id: string | null,
+  _previous: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const supabase = await connect();
+  const { value, error } = parseRecurring(form, await getPockets());
+  if (error !== undefined) return { error };
+  const result = id
+    ? await supabase.from("recurring_items").update(value).eq("id", id).select("id")
+    : await supabase
+        .from("recurring_items")
+        .insert({ ...value, start_month: firstDay(monthOf(today())) })
+        .select("id");
+  if (result.error) return NOT_SAVED;
+  if (!result.data.length) return { error: "Biaya tetap ini sudah dihapus." };
+  refresh();
+  return { saved: true };
+}
+
+/** Transaksi yang sudah dicatat dari templat ini tidak ikut terhapus. */
+export async function deleteRecurring(id: string): Promise<FormState> {
+  const supabase = await connect();
+  const { error } = await supabase.from("recurring_items").delete().eq("id", id);
+  if (error) return NOT_DELETED;
+  refresh();
+  redirect("/flow/recurring");
+}
+
+export async function recordRecurring(
+  id: string,
+  month: string,
+  _previous: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const supabase = await connect();
+  const amount = parseRupiah(text(form, "amount"));
+  if (!amount) return { error: "Isi nominal dalam rupiah bulat, contohnya 25.000." };
+  const date = text(form, "date");
+  if (!isDate(date) || !isMonth(month)) return { error: "Tanggal tidak valid." };
+  const { error } = await supabase.rpc("record_recurring", {
+    item: id,
+    for_month: firstDay(month),
+    paid_on: date,
+    paid_amount: amount,
+  });
+  if (error?.code === "23505") return { error: "Sudah ditandai untuk bulan ini. Muat ulang halaman." };
+  if (error) return NOT_SAVED;
+  refresh();
+  return { saved: true };
+}
+
+export async function skipRecurring(id: string, month: string, skip: boolean): Promise<FormState> {
+  const supabase = await connect();
+  if (!isMonth(month)) return { error: "Bulan tidak valid." };
+  const table = supabase.from("recurring_entries");
+  const { error } = skip
+    ? await table.insert({ item_id: id, month: firstDay(month), transaction_id: null })
+    : await table.delete().eq("item_id", id).eq("month", firstDay(month)).is("transaction_id", null);
+  if (error?.code === "23505") return { error: "Sudah ditandai untuk bulan ini. Muat ulang halaman." };
+  if (error) return NOT_SAVED;
+  refresh();
+  return { saved: true };
+}
+
+// --- Target tabungan ---
+
+export async function saveTarget(
+  id: string | null,
+  _previous: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const supabase = await connect();
+  const { value, error } = parseTarget(form, await getPockets());
+  if (error !== undefined) return { error };
+  const result = id
+    ? await supabase.from("savings_targets").update(value).eq("id", id).select("id")
+    : await supabase.from("savings_targets").insert(value).select("id");
+  if (result.error?.code === "23P01") {
+    return { error: "Pos ini sudah dipakai target lain di rentang waktu yang sama." };
+  }
+  if (result.error) return NOT_SAVED;
+  if (!result.data.length) return { error: "Target ini sudah dihapus." };
+  refresh();
+  if (id) return { saved: true };
+  redirect(`/flow/targets/${result.data[0].id}`);
+}
+
+export async function deleteTarget(id: string): Promise<FormState> {
+  const supabase = await connect();
+  const { error } = await supabase.from("savings_targets").delete().eq("id", id);
+  if (error) return NOT_DELETED;
+  refresh();
+  redirect("/flow/targets");
 }

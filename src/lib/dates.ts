@@ -16,6 +16,20 @@ export function addMonths(month: string, count: number): string {
   return new Date(Date.UTC(year, index - 1 + count, 1)).toISOString().slice(0, 7);
 }
 
+/** Tanggal ke-`day` di bulan itu, paling jauh hari terakhirnya. */
+export function dayInMonth(month: string, day: number): string {
+  const last = addDays(firstDay(addMonths(month, 1)), -1);
+  const date = `${month}-${String(day).padStart(2, "0")}`;
+  return date > last ? last : date;
+}
+
+/** Semua bulan dari `from` sampai `to`, termasuk keduanya. */
+export function monthsBetween(from: string, to: string): string[] {
+  const months = [];
+  for (let month = from; month <= to; month = addMonths(month, 1)) months.push(month);
+  return months;
+}
+
 export function addDays(date: string, count: number): string {
   const result = new Date(`${date}T00:00:00Z`);
   result.setUTCDate(result.getUTCDate() + count);
@@ -40,3 +54,5 @@ export const formatLongDate = format({ day: "numeric", month: "long", year: "num
 export const formatShortDate = format({ day: "numeric", month: "short" });
 const formatMonthDate = format({ month: "long", year: "numeric" });
 export const formatMonth = (month: string) => formatMonthDate(firstDay(month));
+const formatShortMonthDate = format({ month: "short" });
+export const formatShortMonth = (month: string) => formatShortMonthDate(firstDay(month));

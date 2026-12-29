@@ -6,6 +6,15 @@ const number = new Intl.NumberFormat("id-ID");
 export const formatRupiah = (amount: number) =>
   `${amount < 0 ? "-" : ""}Rp${number.format(Math.abs(amount))}`;
 
+const short = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
+
+/** 60000000 menjadi "Rp60 jt". Hanya untuk ringkasan dan sumbu grafik. */
+export function formatShortRupiah(amount: number): string {
+  const size = Math.abs(amount);
+  const [divisor, unit] = size >= 1e9 ? [1e9, " M"] : size >= 1e6 ? [1e6, " jt"] : size >= 1e3 ? [1e3, " rb"] : [1, ""];
+  return `${amount < 0 ? "-" : ""}Rp${short.format(size / divisor)}${unit}`;
+}
+
 /** Menyisipkan titik ribuan saat pengguna mengetik. */
 export function groupDigits(text: string): string {
   const digits = text.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12);
