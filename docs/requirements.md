@@ -1,6 +1,6 @@
 # Requirements
 
-Nama fitur masih usulan: **Arus** (keuangan), **Ritme** (tugas), **Laci** (catatan).
+Nama fitur: **Flow** (keuangan), **Rhythm** (tugas), **Stash** (catatan). Nama fitur memakai bahasa Inggris, kalimat di aplikasi memakai bahasa Indonesia.
 
 ## Prinsip
 1. Mencatat harus lebih cepat daripada mengirim chat WhatsApp ke diri sendiri. Tombol `+` ada di semua halaman.
@@ -8,7 +8,7 @@ Nama fitur masih usulan: **Arus** (keuangan), **Ritme** (tugas), **Laci** (catat
 3. Ketinggalan beberapa hari tidak boleh membuat aplikasi terasa rusak.
 4. Yang mungkin berubah (kategori, alokasi, target, rutinitas) diatur dari menu, bukan dari kode.
 
-## Arus: keuangan
+## Flow: keuangan
 
 ### Konsep
 - **Pos**: wadah alokasi bulanan. Jenisnya `pengeluaran` atau `tabungan`.
@@ -35,9 +35,18 @@ Nama fitur masih usulan: **Arus** (keuangan), **Ritme** (tugas), **Laci** (catat
 ### Target
 - Progres = saldo awal + setoran - penarikan.
 - Tampilkan kebutuhan per bulan sampai tenggat dan perkiraan tanggal tercapai dengan laju sekarang.
-- Beri peringatan saat target dibuat jika alokasi tabungan tidak cukup untuk mencapainya.
+- Target boleh lebih besar daripada kemampuan menabung. Aplikasi tidak menolak target seperti itu dan tidak meminta alokasi diubah.
 
-## Ritme: tugas
+### Target yang tidak tercapai
+Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan berikut.
+- **Selama berjalan:** tampilkan yang terkumpul, persen dari target, dan perkiraan jumlah saat tenggat. Contoh: "Perkiraan akhir tahun Rp6 jt dari Rp10 jt (60%)". Garis perkiraan di grafik boleh berakhir di bawah garis target.
+- **Pembanding utama** adalah rencana setoran bulanan. Jika setoran sesuai rencana, statusnya "sesuai rencana" walaupun target tidak akan tercapai.
+- **Setelah tenggat:** target ditutup dengan hasil akhir, misalnya "Terkumpul 60%, kurang Rp4 jt", dan tetap ada di riwayat. Uang yang terkumpul tidak direset.
+- **Lanjutan:** pengguna bisa memperpanjang tenggat, atau membuat target baru dengan saldo awal dari hasil sebelumnya.
+- **Gaya:** warna netral, tanpa merah, tanpa kata "gagal", dan tanpa peringatan berulang.
+- Jika terlampaui, batang progres berhenti di 100% tetapi angka persennya tetap yang sebenarnya.
+
+## Rhythm: tugas
 
 ### Tugas
 - Punya cakupan `hari`, `minggu`, atau `bulan`, dan jenis `tugas`, `goal`, atau `acara`. Acara bisa punya tanggal dan jam.
@@ -45,7 +54,7 @@ Nama fitur masih usulan: **Arus** (keuangan), **Ritme** (tugas), **Laci** (catat
 - Status: belum mulai, berjalan, selesai, batal.
 - "Pindahkan" adalah tindakan, bukan status: ke besok, minggu depan, atau bulan depan. Tugasnya tetap satu, periodenya berganti, dan riwayat perpindahan disimpan.
 - Riwayat periode lama tetap menunjukkan bahwa tugas itu dipindahkan.
-- Setelah tiga kali dipindahkan, aplikasi bertanya: kerjakan, batalkan, atau simpan ke Laci.
+- Setelah tiga kali dipindahkan, aplikasi bertanya: kerjakan, batalkan, atau simpan ke Stash.
 - Tugas kemarin yang belum selesai muncul dalam satu daftar "belum beres", tidak dipindahkan diam-diam.
 
 ### Rutinitas
@@ -54,18 +63,18 @@ Nama fitur masih usulan: **Arus** (keuangan), **Ritme** (tugas), **Laci** (catat
 - Streak dihitung per periode. Rutinitas yang terlewat tidak menumpuk ke hari berikutnya.
 - Mengubah atau menghentikan rutinitas tidak menghapus riwayatnya.
 
-## Laci: catatan
-- Wajib hanya isi teks. Catatan baru masuk Kotak Masuk tanpa harus memilih folder.
+## Stash: catatan
+- Wajib hanya isi teks. Catatan baru masuk Inbox tanpa harus memilih folder.
 - Label opsional: ide, tonton, beli, jelajahi. Label bisa ditambah. Tidak ada folder bertingkat.
 - Pencarian mencakup seluruh teks. Catatan bisa disematkan dan diarsipkan.
-- Catatan bisa dijadikan tugas Ritme. Catatan asal tetap terhubung.
-- Seminggu sekali aplikasi menawarkan peninjauan Kotak Masuk.
+- Catatan bisa dijadikan tugas Rhythm. Catatan asal tetap terhubung.
+- Seminggu sekali aplikasi menawarkan peninjauan Inbox.
 
 ## Umum
-- Beranda: sisa uang per pos, tugas dan rutinitas hari ini, tombol `+`.
+- Home: sisa uang per pos, tugas dan rutinitas hari ini, tombol `+`.
 - Login satu pemilik. Pendaftaran umum ditutup.
 - Ekspor semua data ke file.
-- Halaman Riwayat Versi: nomor versi, tanggal, dan perubahan, dibaca dari `CHANGELOG.md`.
+- Halaman Versions: nomor versi, tanggal, dan perubahan, dibaca dari `CHANGELOG.md`.
 
 ## Di luar cakupan sekarang
 Koneksi rekening bank, banyak pengguna, aplikasi native, mode offline penuh, notifikasi push.
