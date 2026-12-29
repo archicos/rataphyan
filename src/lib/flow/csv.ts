@@ -1,9 +1,5 @@
+import { csv } from "../csv";
 import { typeLabels, type Pocket, type Transaction } from "./types";
-
-const cell = (value: string | number) => {
-  const text = String(value);
-  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
-};
 
 export function toCsv(transactions: Transaction[], pockets: Pocket[]): string {
   const pocketNames = new Map(pockets.map((pocket) => [pocket.id, pocket.name]));
@@ -20,6 +16,5 @@ export function toCsv(transactions: Transaction[], pockets: Pocket[]): string {
     item.is_combined ? "ya" : "tidak",
   ]);
   const header = ["Tanggal", "Jenis", "Pos", "Subkategori", "Nominal", "Catatan", "Gabungan"];
-  // Tanda di awal file membuat Excel membaca huruf khusus dengan benar.
-  return "\uFEFF" + [header, ...rows].map((row) => row.map(cell).join(",") + "\r\n").join("");
+  return csv([header, ...rows]);
 }

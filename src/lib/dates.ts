@@ -3,6 +3,9 @@ export function today(now = new Date()): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta" }).format(now);
 }
 
+/** Tanggal Jakarta dari waktu yang disimpan database. */
+export const dateOf = (timestamp: string) => today(new Date(timestamp));
+
 export const monthOf = (date: string) => date.slice(0, 7);
 
 /** Bulan ditulis YYYY-MM di aplikasi dan sebagai tanggal 1 di database. */
@@ -27,5 +30,6 @@ const format = (options: Intl.DateTimeFormatOptions) => {
 };
 
 export const formatDate = format({ weekday: "long", day: "numeric", month: "long" });
+export const formatLongDate = format({ day: "numeric", month: "long", year: "numeric" });
 const formatMonthDate = format({ month: "long", year: "numeric" });
 export const formatMonth = (month: string) => formatMonthDate(firstDay(month));

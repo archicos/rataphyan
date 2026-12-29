@@ -4,15 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { firstDay, isMonth, monthOf } from "@/lib/dates";
-import { parseAllocation, parseName, parseTransaction } from "@/lib/flow/input";
+import { parseAllocation, parseTransaction } from "@/lib/flow/input";
 import { getPlan, getPockets } from "@/lib/flow/queries";
 import { effective, isActive } from "@/lib/flow/summary";
+import { NOT_SAVED, parseName, type FormState } from "@/lib/form";
 import { parseRupiah } from "@/lib/money";
 import { createClient } from "@/lib/supabase/server";
-
-export type FormState = { error?: string; saved?: boolean } | null;
-
-const NOT_SAVED = { error: "Belum tersimpan. Periksa koneksi, lalu coba lagi." };
 
 async function connect() {
   await requireUser();

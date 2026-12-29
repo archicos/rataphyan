@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
+import { NameForm } from "@/components/name-form";
 import { secondaryButton, textLink } from "@/components/ui";
 import { formatMonth, isMonth, monthOf, today } from "@/lib/dates";
 import { getPockets } from "@/lib/flow/queries";
@@ -12,7 +13,6 @@ import {
   deletePocket,
   renamePocket,
 } from "../../actions";
-import { NameForm } from "./name-form";
 
 export const metadata: Metadata = { title: "Atur pos" };
 

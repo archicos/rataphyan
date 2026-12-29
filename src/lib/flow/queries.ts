@@ -1,24 +1,11 @@
 import "server-only";
 import { requireUser } from "../auth";
 import { addMonths, firstDay } from "../dates";
+import { fetchAll } from "../supabase/fetch-all";
 import { createClient } from "../supabase/server";
 import type { Allocation, MonthPlan, Pocket, Transaction } from "./types";
 
-const PAGE = 1000;
 const TRANSACTION_COLUMNS = "id,date,type,amount,pocket_id,subcategory_id,note,is_combined";
-
-type Page = PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
-
-/** Supabase mengirim maksimal 1000 baris sekali minta, jadi data diambil bertahap. */
-async function fetchAll<T>(getPage: (from: number, to: number) => Page): Promise<T[]> {
-  const rows: T[] = [];
-  for (;;) {
-    const { data, error } = await getPage(rows.length, rows.length + PAGE - 1);
-    if (error) throw new Error(`Gagal membaca data Flow: ${error.message}`);
-    rows.push(...((data ?? []) as T[]));
-    if (!data || data.length < PAGE) return rows;
-  }
-}
 
 export async function getPockets(): Promise<Pocket[]> {
   await requireUser();

@@ -1,4 +1,5 @@
 import { isDate } from "../dates";
+import { text, type Result } from "../form";
 import { parsePercent, parseRupiah } from "../money";
 import {
   pocketKindFor,
@@ -8,17 +9,6 @@ import {
   type Transaction,
   type TransactionType,
 } from "./types";
-
-export type Result<T> = { value: T; error?: never } | { value?: never; error: string };
-
-const text = (form: FormData, name: string) => String(form.get(name) ?? "").trim();
-
-export function parseName(form: FormData): Result<string> {
-  const name = text(form, "name");
-  if (!name) return { error: "Nama belum diisi." };
-  if (name.length > 60) return { error: "Nama maksimal 60 huruf." };
-  return { value: name };
-}
 
 export function parseAllocation(value: string, unit: string): Result<AllocationValue> {
   const raw = value.trim() || "0";

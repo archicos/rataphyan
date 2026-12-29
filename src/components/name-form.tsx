@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { field, secondaryButton } from "@/components/ui";
-import type { FormState } from "../../actions";
+import type { FormState } from "@/lib/form";
 
 export function NameForm(props: {
   action: (state: FormState, form: FormData) => Promise<FormState>;
@@ -32,6 +32,11 @@ export function NameForm(props: {
           {props.button}
         </button>
       </div>
+      {props.initial && state?.saved && name === props.initial && (
+        <p role="status" className="mt-2 text-sm text-accent">
+          Tersimpan
+        </p>
+      )}
       {state?.error && (
         <p role="alert" className="mt-2 text-sm text-danger">
           {state.error}

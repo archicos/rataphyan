@@ -65,16 +65,19 @@ Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan beri
 - Mengubah atau menghentikan rutinitas tidak menghapus riwayatnya.
 
 ## Stash: catatan
-- Wajib hanya isi teks. Catatan baru masuk Inbox tanpa harus memilih folder.
-- Label opsional: ide, tonton, beli, jelajahi. Label bisa ditambah. Tidak ada folder bertingkat.
-- Pencarian mencakup seluruh teks. Catatan bisa disematkan dan diarsipkan.
-- Catatan bisa dijadikan tugas Rhythm. Catatan asal tetap terhubung.
-- Seminggu sekali aplikasi menawarkan peninjauan Inbox.
+- Wajib hanya isi teks. Tidak ada judul terpisah: baris pertama menjadi judul di daftar.
+- Tombol Catat punya dua pilihan, Uang dan Catatan. Dari halaman Stash yang terbuka langsung Catatan.
+- Satu catatan punya paling banyak satu label, misalnya ide, tonton, beli, atau jelajahi. Label dibuat pengguna. Tidak ada folder.
+- Inbox berisi catatan tanpa label yang belum diarsipkan. Menghapus label mengembalikan catatannya ke Inbox.
+- Pencarian mencakup seluruh teks, termasuk arsip. Catatan cocok jika memuat semua kata yang dicari.
+- Catatan bisa disematkan dan diarsipkan. Hapus permanen hanya dari arsip.
+- Catatan yang lebih dari 7 hari di Inbox ditawarkan untuk ditinjau: beri label, arsipkan, atau lewati seminggu.
+- Mulai 0.4: catatan bisa dijadikan tugas Rhythm. Catatan asal tetap terhubung.
 
 ## Umum
 - Home: sisa uang per pos, tugas dan rutinitas hari ini, tombol `+`.
 - Login satu pemilik. Pendaftaran umum ditutup.
-- Ekspor data ke file. Sejak 0.2 tersedia untuk transaksi Flow (CSV).
+- Ekspor data ke file. Tersedia untuk transaksi Flow sejak 0.2 dan catatan Stash sejak 0.3 (CSV).
 - Halaman Versions: nomor versi, tanggal, dan perubahan, dibaca dari `CHANGELOG.md`.
 
 ## Di luar cakupan sekarang

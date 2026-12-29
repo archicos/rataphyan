@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { MoneyInput } from "@/components/money-input";
-import { field, primaryButton, secondaryButton } from "@/components/ui";
+import { chip, field, primaryButton, secondaryButton } from "@/components/ui";
 import {
   pocketKindFor,
   typeLabels,
@@ -13,9 +13,6 @@ import {
 } from "@/lib/flow/types";
 import { groupDigits } from "@/lib/money";
 import { saveTransaction } from "./actions";
-
-const chip =
-  "flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-surface px-4 py-2 font-medium has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent";
 
 type Values = Omit<Transaction, "id" | "amount"> & { id: string | null; amount: number | null };
 

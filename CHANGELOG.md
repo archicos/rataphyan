@@ -3,6 +3,14 @@
 Halaman Versions di aplikasi membaca file ini. Format setiap versi:
 judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 
+## 0.3.0 - 2026-12-29
+- Stash: simpan catatan cepat ke Inbox, cukup dengan mengisi teks
+- Label untuk merapikan catatan, bisa ditambah, diubah nama, dan dihapus
+- Pencarian di seluruh isi catatan, termasuk arsip
+- Sematkan, arsipkan, dan tinjau catatan yang mengendap di Inbox
+- Unduh semua catatan sebagai CSV
+- Tombol Catat bisa untuk uang atau catatan
+
 ## 0.2.0 - 2026-12-29
 - Flow: catat pemasukan, pengeluaran, dan tabungan per transaksi
 - Alokasi bulanan per pos, dengan nominal atau persen
