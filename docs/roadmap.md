@@ -2,7 +2,7 @@
 
 Setiap versi harus bisa dipakai sehari-hari. Urutan boleh berubah setelah ada pengalaman memakai.
 
-**Sekarang:** 0.1 sudah online. 0.2 dicoba di branch `flow` sebelum digabung ke `main`.
+**Sekarang:** 0.2 sudah online dan mulai dipakai. Berikutnya 0.3 (Stash).
 
 | Versi | Isi | Selesai jika |
 |---|---|---|
