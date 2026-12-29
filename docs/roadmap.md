@@ -2,7 +2,7 @@
 
 Setiap versi harus bisa dipakai sehari-hari. Urutan boleh berubah setelah ada pengalaman memakai.
 
-**Sekarang:** 0.5 sudah online dan mulai dipakai. Berikutnya 0.6 (grafik, target tabungan, templat biaya tetap).
+**Sekarang:** 0.5 sudah online. Tampilan baru (0.5.1) dicoba di branch `refresh-ui`. Berikutnya 0.6 (grafik, target tabungan, templat biaya tetap).
 
 | Versi | Isi | Selesai jika |
 |---|---|---|
@@ -12,7 +12,7 @@ Setiap versi harus bisa dipakai sehari-hari. Urutan boleh berubah setelah ada pe
 | 0.4 | Rhythm: tugas harian, mingguan, bulanan, pindahkan, jadikan catatan Stash sebagai tugas | Todo list tidak lagi ditulis di WhatsApp |
 | 0.5 | Rutinitas dan streak | Rutinitas muncul sendiri pada periodenya |
 | 0.6 | Grafik, target tabungan (termasuk tampilan saat tidak tercapai), templat biaya tetap | Tinjauan akhir bulan cukup dari satu halaman |
-| 1.0 | Beranda gabungan dan perbaikan dari pemakaian nyata | Dipakai sebulan penuh |
+| 1.0 | Perbaikan dari pemakaian nyata | Dipakai sebulan penuh |
 
 ## Ide nanti
 - Catat lewat bot Telegram

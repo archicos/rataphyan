@@ -22,7 +22,7 @@ export function NoteForm({ note, labels }: { note?: Note; labels: Label[] }) {
         autoFocus={!note}
         required
         maxLength={10_000}
-        className="block field-sizing-content max-h-[60dvh] min-h-40 w-full rounded-lg border border-line bg-surface p-3 text-base text-ink"
+        className="block field-sizing-content max-h-[60dvh] min-h-40 w-full rounded-xl border border-line bg-surface p-3 text-base text-ink"
       />
 
       {labels.length > 0 ? (

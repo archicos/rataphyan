@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { Download, ReceiptText, Settings2, Wallet } from "lucide-react";
 import Link from "next/link";
+import { EmptyState } from "@/components/empty-state";
 import { MonthNav } from "@/components/month-nav";
-import { primaryButton, textLink } from "@/components/ui";
+import { IconBadge, NameIcon } from "@/components/name-icon";
+import { heading, listCard, primaryButton, textLink } from "@/components/ui";
 import { formatDate, isMonth, monthOf, today } from "@/lib/dates";
 import { getPlan, getTransactions } from "@/lib/flow/queries";
 import { summarize } from "@/lib/flow/summary";
 import { typeLabels, type Transaction } from "@/lib/flow/types";
 import { formatRupiah } from "@/lib/money";
+import { MonthHero } from "./month-hero";
 import { PocketRow } from "./pocket-row";
 
 export const metadata: Metadata = { title: "Flow" };
@@ -22,12 +26,12 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
   if (!plan.pockets.length && !transactions.length) {
     return (
       <>
-        <h1 className="text-2xl font-bold tracking-tight">Flow</h1>
-        <p className="mt-2 max-w-prose text-muted">
+        <h1 className={heading}>Flow</h1>
+        <EmptyState icon={Wallet}>
           Mulai dengan membagi pemasukan bulanan Anda ke beberapa pos, misalnya makan, tempat
           tinggal, dan tabungan.
-        </p>
-        <Link href="/flow/plan" className={`${primaryButton} mt-6`}>
+        </EmptyState>
+        <Link href="/flow/plan" className={`${primaryButton} mt-6 w-full`}>
           Atur alokasi
         </Link>
       </>
@@ -39,26 +43,12 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
   const filter = plan.pockets.find((pocket) => pocket.id === params.pocket);
   const listed = filter ? transactions.filter((item) => item.pocket_id === filter.id) : transactions;
 
-  const stats = [
-    ["Pemasukan", summary.income],
-    ["Pengeluaran", summary.spent],
-    ["Ditabung", summary.saved],
-    ["Belum terpakai", summary.left],
-  ] as const;
-
   return (
     <>
       <MonthNav path="/flow" month={month} />
-      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-        {stats.map(([label, amount]) => (
-          <div key={label}>
-            <dt className="text-sm text-muted">{label}</dt>
-            <dd className={`font-semibold tabular-nums ${amount < 0 ? "text-danger" : ""}`}>
-              {formatRupiah(amount)}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mt-3">
+        <MonthHero summary={summary} />
+      </div>
 
       {[
         { title: "Pos pengeluaran", rows: summary.spending },
@@ -68,7 +58,7 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
           rows.length > 0 && (
             <section key={title} className="mt-8">
               <h2 className="font-semibold">{title}</h2>
-              <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-surface">
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {rows.map((row) => (
                   <li key={row.pocket.id}>
                     <PocketRow
@@ -84,7 +74,8 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
       )}
 
       <p className="mt-4 text-sm">
-        <Link href={`/flow/plan?month=${month}`} className={textLink}>
+        <Link href={`/flow/plan?month=${month}`} className={`inline-flex items-center gap-2 py-1.5 ${textLink}`}>
+          <Settings2 aria-hidden="true" className="size-4" />
           Atur alokasi dan pos
         </Link>
       </p>
@@ -97,7 +88,8 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
               Tampilkan semua
             </Link>
           ) : (
-            <a href="/flow/export" download className={`text-sm ${textLink}`}>
+            <a href="/flow/export" download className={`inline-flex items-center gap-2 text-sm ${textLink}`}>
+              <Download aria-hidden="true" className="size-4" />
               Unduh semua (CSV)
             </a>
           )}
@@ -105,7 +97,7 @@ export default async function FlowPage({ searchParams }: PageProps<"/flow">) {
         {listed.length ? (
           <TransactionList transactions={listed} names={pocketNames(plan.pockets)} />
         ) : (
-          <p className="mt-3 text-muted">Belum ada transaksi. Tekan tombol + untuk mencatat.</p>
+          <EmptyState icon={ReceiptText}>Belum ada transaksi. Tekan tombol + untuk mencatat.</EmptyState>
         )}
       </section>
     </>
@@ -128,7 +120,7 @@ function TransactionList(props: { transactions: Transaction[]; names: Map<string
       {[...days].map(([date, items]) => (
         <div key={date}>
           <h3 className="text-sm text-muted">{formatDate(date)}</h3>
-          <ul className="mt-1.5 divide-y divide-line rounded-xl border border-line bg-surface">
+          <ul className={`mt-1.5 ${listCard}`}>
             {items.map((item) => {
               const subcategory = props.names.get(item.subcategory_id ?? "");
               const details = [
@@ -140,7 +132,10 @@ function TransactionList(props: { transactions: Transaction[]; names: Map<string
               const incoming = item.type === "income" || item.type === "saving_out";
               return (
                 <li key={item.id}>
-                  <Link href={`/flow/${item.id}`} className="flex items-baseline gap-4 px-5 py-3">
+                  <Link href={`/flow/${item.id}`} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-soft">
+                    <IconBadge>
+                      <NameIcon name={subcategory ?? props.names.get(item.pocket_id ?? "") ?? typeLabels[item.type]} />
+                    </IconBadge>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium break-words">
                         {props.names.get(item.pocket_id ?? "") ?? typeLabels[item.type]}
@@ -151,7 +146,7 @@ function TransactionList(props: { transactions: Transaction[]; names: Map<string
                         </span>
                       )}
                     </span>
-                    <span className="font-medium tabular-nums">
+                    <span className={`font-semibold tabular-nums ${incoming ? "text-accent" : ""}`}>
                       {incoming && "+"}
                       {formatRupiah(item.amount)}
                     </span>

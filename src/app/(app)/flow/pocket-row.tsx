@@ -1,4 +1,7 @@
+import { CircleAlert, CircleCheck } from "lucide-react";
 import Link from "next/link";
+import { IconBadge, NameIcon } from "@/components/name-icon";
+import { linkCard } from "@/components/ui";
 import type { PocketSummary } from "@/lib/flow/summary";
 import { formatRupiah } from "@/lib/money";
 
@@ -9,23 +12,37 @@ export function PocketRow(props: { row: PocketSummary; finished: boolean; href: 
   const used = planned ? Math.min(Math.max(actual / planned, 0), 1) : actual > 0 ? 1 : 0;
 
   return (
-    <Link href={props.href} className="block px-5 py-4">
-      <span className="flex items-baseline justify-between gap-4">
-        <span className="min-w-0 font-semibold break-words">{pocket.name}</span>
-        <span className={`text-right text-sm font-medium tabular-nums ${bad ? "text-danger" : ""}`}>
-          {text}
-          {diffPercent !== null && diff !== 0 && (props.finished || bad) && (
-            <> ({Math.abs(Math.round(diffPercent))}%)</>
-          )}
+    <Link href={props.href} className={`group block h-full p-4 ${linkCard}`}>
+      <span className="flex items-center gap-3">
+        <IconBadge>
+          <NameIcon name={pocket.name} />
+        </IconBadge>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold break-words">{pocket.name}</span>
+          <span
+            className={`flex items-center gap-1 text-sm font-medium tabular-nums ${bad ? "text-danger" : "text-muted"}`}
+          >
+            {bad && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
+            {diff === 0 && planned > 0 && <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-accent" />}
+            <span>
+              {text}
+              {diffPercent !== null && diff !== 0 && (props.finished || bad) && (
+                <> ({Math.abs(Math.round(diffPercent))}%)</>
+              )}
+            </span>
+          </span>
         </span>
       </span>
-      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+      <span
+        className={`mt-4 block h-2 overflow-hidden rounded-full ${bad ? "bg-danger/15" : "bg-accent/15"}`}
+        aria-hidden="true"
+      >
         <span
-          className={`block h-full rounded-full ${bad ? "bg-danger" : "bg-accent"}`}
+          className={`block h-full origin-left animate-grow rounded-full transition-[width] duration-500 ${bad ? "bg-danger" : "bg-accent"}`}
           style={{ width: `${used * 100}%` }}
         />
       </span>
-      <span className="mt-1.5 block text-sm text-muted tabular-nums">
+      <span className="mt-2 block text-sm text-muted tabular-nums">
         {formatRupiah(actual)} dari {formatRupiah(planned)}
       </span>
     </Link>

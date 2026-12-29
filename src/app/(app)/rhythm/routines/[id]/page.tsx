@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
 import { NameForm } from "@/components/name-form";
-import { secondaryButton, textLink } from "@/components/ui";
+import { dangerButton, heading, secondaryButton, textLink } from "@/components/ui";
 import { formatMonth, formatShortDate, monthOf, today as getToday } from "@/lib/dates";
 import { dateLabel, type Period } from "@/lib/rhythm/periods";
 import { getRoutine } from "@/lib/rhythm/routine-queries";
@@ -42,7 +42,7 @@ export default async function RoutinePage({ params }: PageProps<"/rhythm/routine
           Kembali ke rutinitas
         </Link>
       </p>
-      <h1 className="text-2xl font-bold tracking-tight break-words">{routine.name}</h1>
+      <h1 className={`break-words ${heading}`}>{routine.name}</h1>
       <p className="mt-1 text-sm text-muted">
         {active ? scheduleLabel(routine.frequency, schedule?.days ?? []) : "Dihentikan"}
       </p>
@@ -91,7 +91,7 @@ export default async function RoutinePage({ params }: PageProps<"/rhythm/routine
             <ActionButton
               action={deleteRoutine.bind(null, id)}
               confirm={`Hapus ${routine.name} beserta seluruh riwayatnya? Tindakan ini tidak bisa dibatalkan.`}
-              className="min-h-11 font-medium text-danger"
+              className={dangerButton}
             >
               Hapus selamanya
             </ActionButton>
@@ -133,7 +133,7 @@ function History({ routine, today }: { routine: Routine; today: string }) {
           return (
             <li
               key={period.start}
-              className={`flex h-10 items-center justify-center rounded-lg border text-sm tabular-nums ${style}`}
+              className={`flex h-10 items-center justify-center rounded-xl border text-sm tabular-nums ${style}`}
             >
               <span aria-hidden="true">{shortLabel(period)}</span>
               <span className="sr-only">

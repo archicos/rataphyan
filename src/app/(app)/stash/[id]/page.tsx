@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
-import { secondaryButton, textLink } from "@/components/ui";
+import { heading, secondaryButton, textLink } from "@/components/ui";
 import { dateOf, formatLongDate } from "@/lib/dates";
 import { getTasksFromNote } from "@/lib/rhythm/queries";
 import { getLabels, getNote } from "@/lib/stash/queries";
@@ -25,7 +25,7 @@ export default async function NotePage({ params }: PageProps<"/stash/[id]">) {
           Kembali ke Stash
         </Link>
       </p>
-      <h1 className="text-2xl font-bold tracking-tight">Ubah catatan</h1>
+      <h1 className={heading}>Ubah catatan</h1>
       <p className="mt-1 text-sm text-muted">
         Dibuat {formatLongDate(dateOf(note.created_at))}
         {note.archived_at && `, diarsipkan ${formatLongDate(dateOf(note.archived_at))}`}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
+import { dangerButton, heading } from "@/components/ui";
 import { monthOf, today } from "@/lib/dates";
 import { getPockets, getTransaction } from "@/lib/flow/queries";
 import { isActive } from "@/lib/flow/summary";
@@ -18,7 +19,7 @@ export default async function EditTransactionPage({ params }: PageProps<"/flow/[
 
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-tight">Ubah transaksi</h1>
+      <h1 className={heading}>Ubah transaksi</h1>
       <TransactionForm
         initial={transaction}
         pockets={pockets.filter(
@@ -29,7 +30,7 @@ export default async function EditTransactionPage({ params }: PageProps<"/flow/[
         <ActionButton
           action={deleteTransaction.bind(null, id, monthOf(transaction.date))}
           confirm="Hapus transaksi ini? Tindakan ini tidak bisa dibatalkan."
-          className="min-h-11 font-medium text-danger"
+          className={dangerButton}
         >
           Hapus transaksi
         </ActionButton>

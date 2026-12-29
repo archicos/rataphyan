@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CaptureTabs } from "@/components/capture-tabs";
+import { heading } from "@/components/ui";
 import { isDate, monthOf, today } from "@/lib/dates";
 import { getPockets } from "@/lib/flow/queries";
 import { isActive } from "@/lib/flow/summary";
@@ -18,7 +19,7 @@ export default async function NewTransactionPage({ searchParams }: PageProps<"/f
   return (
     <>
       <CaptureTabs current="/flow/new" />
-      <h1 className="text-2xl font-bold tracking-tight">Catat transaksi</h1>
+      <h1 className={heading}>Catat transaksi</h1>
       {saved && (
         <p role="status" className="mt-2 text-accent">
           Tersimpan. Silakan catat berikutnya.

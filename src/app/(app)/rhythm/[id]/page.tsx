@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
-import { textLink } from "@/components/ui";
+import { card, dangerButton, heading, smallButton, textLink } from "@/components/ui";
 import { dateOf, formatLongDate, today as getToday } from "@/lib/dates";
 import { periodLabel } from "@/lib/rhythm/periods";
 import { getTask } from "@/lib/rhythm/queries";
@@ -10,7 +10,7 @@ import { isOpen, needsDecision, periodFrom, postponements } from "@/lib/rhythm/t
 import { statusLabels, type TaskStatus } from "@/lib/rhythm/types";
 import { isUuid } from "@/lib/uuid";
 import { deleteTask, sendToStash, setStatus, startToday } from "../actions";
-import { MoveButtons, smallButton } from "../move-buttons";
+import { MoveButtons } from "../move-buttons";
 import { TaskForm } from "../task-form";
 
 export const metadata: Metadata = { title: "Ubah tugas" };
@@ -32,7 +32,7 @@ export default async function TaskPage({ params }: PageProps<"/rhythm/[id]">) {
           Kembali ke {periodLabel(period, today)}
         </Link>
       </p>
-      <h1 className="text-2xl font-bold tracking-tight">Ubah tugas</h1>
+      <h1 className={heading}>Ubah tugas</h1>
       {task.source_note_id && (
         <p className="mt-1 text-sm">
           <Link href={`/stash/${task.source_note_id}`} className={textLink}>
@@ -42,7 +42,7 @@ export default async function TaskPage({ params }: PageProps<"/rhythm/[id]">) {
       )}
 
       {needsDecision(task) && (
-        <section className="mt-6 max-w-xl rounded-xl border border-line bg-surface p-5">
+        <section className={`mt-6 max-w-xl ${card} p-5`}>
           <h2 className="font-semibold">Masih perlu dikerjakan?</h2>
           <p className="mt-1 mb-4 text-sm text-muted">
             Tugas ini sudah ditunda {postponements(task.task_moves)} kali.
@@ -69,7 +69,7 @@ export default async function TaskPage({ params }: PageProps<"/rhythm/[id]">) {
               key={status}
               action={setStatus.bind(null, id, status)}
               pressed={task.status === status}
-              className={`min-h-11 rounded-lg border px-4 font-medium disabled:opacity-60 ${
+              className={`min-h-11 rounded-xl border px-4 font-medium disabled:opacity-60 ${
                 task.status === status ? "border-accent bg-accent text-on-accent" : "border-line bg-surface"
               }`}
             >
@@ -113,7 +113,7 @@ export default async function TaskPage({ params }: PageProps<"/rhythm/[id]">) {
         <ActionButton
           action={deleteTask.bind(null, id)}
           confirm="Hapus tugas ini beserta riwayatnya? Tindakan ini tidak bisa dibatalkan."
-          className="min-h-11 font-medium text-danger"
+          className={dangerButton}
         >
           Hapus tugas
         </ActionButton>

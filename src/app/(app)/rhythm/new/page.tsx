@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaptureTabs } from "@/components/capture-tabs";
+import { heading } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { today } from "@/lib/dates";
 import { taskFromNote } from "@/lib/rhythm/tasks";
@@ -19,7 +20,7 @@ export default async function NewTaskPage({ searchParams }: PageProps<"/rhythm/n
   return (
     <>
       {!note && <CaptureTabs current="/rhythm/new" />}
-      <h1 className="text-2xl font-bold tracking-tight">
+      <h1 className={heading}>
         {note ? "Jadikan tugas" : "Tugas baru"}
       </h1>
       {note && (

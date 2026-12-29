@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { MoneyInput } from "@/components/money-input";
-import { field, primaryButton, secondaryButton, textLink } from "@/components/ui";
+import { IconBadge, NameIcon } from "@/components/name-icon";
+import { field, listCard, primaryButton, secondaryButton, textLink } from "@/components/ui";
 import { allocatedAmount } from "@/lib/flow/summary";
 import type { AllocationValue, PocketKind } from "@/lib/flow/types";
 import { formatRupiah, groupDigits, parsePercent, parseRupiah } from "@/lib/money";
@@ -100,18 +101,23 @@ export function PlanForm({ month, income, rows }: { month: string; income: numbe
       </label>
 
       {rows.length > 0 && (
-        <ul className="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">
+        <ul className={`mt-6 ${listCard}`}>
           {rows.map((row) => (
-            <li key={row.id} className="grid gap-2 px-5 py-4 sm:grid-cols-2 sm:items-center sm:gap-6">
-              <div className="min-w-0">
-                <Link href={`/flow/plan/${row.id}?month=${month}`} className={`break-words ${textLink}`}>
-                  {row.name}
-                </Link>
-                <p className="text-sm text-muted">
-                  {row.kind === "saving" ? "Tabungan" : "Pengeluaran"}
-                  {entryOf(row).unit === "percent" &&
-                    `, ${formatRupiah(toAmount(entryOf(row), planned))}`}
-                </p>
+            <li key={row.id} className="group grid gap-3 px-4 py-4 sm:grid-cols-2 sm:items-center sm:gap-6">
+              <div className="flex min-w-0 items-center gap-3">
+                <IconBadge>
+                  <NameIcon name={row.name} />
+                </IconBadge>
+                <div className="min-w-0">
+                  <Link href={`/flow/plan/${row.id}?month=${month}`} className={`break-words ${textLink}`}>
+                    {row.name}
+                  </Link>
+                  <p className="text-sm text-muted">
+                    {row.kind === "saving" ? "Tabungan" : "Pengeluaran"}
+                    {entryOf(row).unit === "percent" &&
+                      `, ${formatRupiah(toAmount(entryOf(row), planned))}`}
+                  </p>
+                </div>
               </div>
               <AllocationInput
                 label={row.name}

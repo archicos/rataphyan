@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { Archive, Files, Inbox, Pin, Search, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { field, secondaryButton, textLink } from "@/components/ui";
+import { EmptyState } from "@/components/empty-state";
+import { LinkPending } from "@/components/link-pending";
+import { NameIcon } from "@/components/name-icon";
+import { card, chipLink, field, heading, linkCard, secondaryButton, textLink } from "@/components/ui";
 import { dateOf, formatLongDate } from "@/lib/dates";
 import { getLabels, getNotes, getReviewQueue, type NoteFilter } from "@/lib/stash/queries";
 import { splitNote } from "@/lib/stash/text";
@@ -36,10 +40,11 @@ export default async function StashPage({ searchParams }: PageProps<"/stash">) {
   ]);
 
   const current = { q: query, label: labelId, view: filter.view === "inbox" ? "" : filter.view };
-  const tabs = [
-    ...(query ? [] : [{ name: "Inbox", href: "/stash", active: filter.view === "inbox" }]),
+  const tabs: { name: string; href: string; active: boolean; icon?: LucideIcon; label?: boolean }[] = [
+    ...(query ? [] : [{ name: "Inbox", icon: Inbox, href: "/stash", active: filter.view === "inbox" }]),
     {
       name: "Semua",
+      icon: Files,
       href: link({ q: query, view: query ? "" : "all" }),
       active: filter.view === "all" && !labelId,
     },
@@ -47,15 +52,16 @@ export default async function StashPage({ searchParams }: PageProps<"/stash">) {
       name,
       href: link({ q: query, label: id }),
       active: labelId === id,
+      label: true,
     })),
     ...(query
       ? []
-      : [{ name: "Arsip", href: link({ view: "archive" }), active: filter.view === "archive" }]),
+      : [{ name: "Arsip", icon: Archive, href: link({ view: "archive" }), active: filter.view === "archive" }]),
   ];
 
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-tight">Stash</h1>
+      <h1 className={heading}>Stash</h1>
       <form action="/stash" role="search" className="mt-4 flex gap-2">
         <input
           key={query}
@@ -66,11 +72,14 @@ export default async function StashPage({ searchParams }: PageProps<"/stash">) {
           defaultValue={query}
           className={field}
         />
-        <button className={secondaryButton}>Cari</button>
+        <button className={secondaryButton}>
+          <Search aria-hidden="true" className="size-5" />
+          Cari
+        </button>
       </form>
 
       {!query && review.count > 0 && (
-        <p className="mt-4 rounded-xl border border-line bg-surface px-5 py-4">
+        <p className={`mt-4 ${card} px-5 py-4`}>
           {review.count} catatan sudah lebih dari seminggu di Inbox.{" "}
           <Link href="/stash/review" className={textLink}>
             Tinjau sekarang
@@ -79,16 +88,18 @@ export default async function StashPage({ searchParams }: PageProps<"/stash">) {
       )}
 
       <nav aria-label="Saring catatan" className="mt-4 flex flex-wrap gap-2">
-        {tabs.map(({ name, href, active }) => (
+        {tabs.map(({ name, href, active, icon: Icon, label }) => (
           <Link
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-11 max-w-full items-center rounded-lg border px-4 py-2 text-sm font-medium ${
-              active ? "border-accent bg-accent text-on-accent" : "border-line bg-surface"
-            }`}
+            className={chipLink(active)}
           >
-            <span className="min-w-0 break-words">{name}</span>
+            <LinkPending>
+              {Icon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
+              {label && <NameIcon name={name} className="size-4" />}
+              <span className="min-w-0 break-words">{name}</span>
+            </LinkPending>
           </Link>
         ))}
       </nav>
@@ -105,13 +116,13 @@ export default async function StashPage({ searchParams }: PageProps<"/stash">) {
       {notes.length ? (
         <NoteList notes={notes} names={new Map(labels.map(({ id, name }) => [id, name]))} />
       ) : (
-        <p className="mt-6 text-muted">
+        <EmptyState icon={query ? Search : Inbox}>
           {query
             ? "Tidak ada catatan yang cocok."
             : filter.view === "inbox"
               ? "Inbox kosong. Tekan tombol + untuk menyimpan ide."
               : "Belum ada catatan di sini."}
-        </p>
+        </EmptyState>
       )}
       {hasMore &&
         (limit < 950 ? (
@@ -140,21 +151,33 @@ export default async function StashPage({ searchParams }: PageProps<"/stash">) {
 
 function NoteList({ notes, names }: { notes: Note[]; names: Map<string, string> }) {
   return (
-    <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
+    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
       {notes.map((note) => {
         const { title, rest } = splitNote(note.body);
-        const details = [
-          note.pinned && "Disematkan",
-          names.get(note.label_id ?? ""),
-          note.archived_at && "Diarsipkan",
-          formatLongDate(dateOf(note.created_at)),
-        ].filter(Boolean);
+        const label = names.get(note.label_id ?? "");
         return (
           <li key={note.id}>
-            <Link href={`/stash/${note.id}`} className="block px-5 py-3">
-              <span className="line-clamp-3 font-medium break-words">{title}</span>
-              {rest && <span className="mt-0.5 line-clamp-2 text-sm break-words">{rest}</span>}
-              <span className="mt-1 block text-sm break-words text-muted">{details.join(", ")}</span>
+            <Link href={`/stash/${note.id}`} className={`group flex h-full flex-col p-4 ${linkCard}`}>
+              <span className="flex items-start gap-2">
+                <span className="line-clamp-3 min-w-0 flex-1 font-semibold break-words">{title}</span>
+                {note.pinned && (
+                  <span>
+                    <Pin aria-hidden="true" className="size-4 fill-accent text-accent transition-transform group-hover:rotate-12" />
+                    <span className="sr-only">Disematkan</span>
+                  </span>
+                )}
+              </span>
+              {rest && <span className="mt-1 line-clamp-2 text-sm break-words text-muted">{rest}</span>}
+              <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-sm text-muted">
+                {label && (
+                  <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-soft px-2 py-0.5 font-medium text-ink">
+                    <NameIcon name={label} className="size-3.5 text-accent" />
+                    <span className="min-w-0 break-words">{label}</span>
+                  </span>
+                )}
+                {note.archived_at && <span>Diarsipkan</span>}
+                <span>{formatLongDate(dateOf(note.created_at))}</span>
+              </span>
             </Link>
           </li>
         );

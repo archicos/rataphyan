@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionButton } from "@/components/action-button";
-import { secondaryButton, textLink } from "@/components/ui";
+import { card, heading, secondaryButton, smallButton, textLink } from "@/components/ui";
 import { dateOf, formatLongDate } from "@/lib/dates";
 import { getLabels, getReviewQueue } from "@/lib/stash/queries";
 import { archiveNote, labelNote, skipNote } from "../actions";
@@ -17,14 +17,14 @@ export default async function ReviewPage() {
           Kembali ke Stash
         </Link>
       </p>
-      <h1 className="text-2xl font-bold tracking-tight">Tinjau Inbox</h1>
+      <h1 className={heading}>Tinjau Inbox</h1>
       {!next ? (
         <p className="mt-2 text-muted">Selesai. Tidak ada lagi catatan yang perlu ditinjau.</p>
       ) : (
         // `key` mengganti semua tombol saat catatan berikutnya muncul.
         <div key={next.id} className="max-w-xl">
           <p className="mt-1 text-sm text-muted">Tersisa {count} catatan</p>
-          <article className="mt-6 rounded-xl border border-line bg-surface p-5">
+          <article className={`mt-6 ${card} p-5`}>
             <p className="break-words whitespace-pre-wrap">{next.body}</p>
             <p className="mt-4 flex justify-between gap-4 text-sm text-muted">
               {formatLongDate(dateOf(next.created_at))}
@@ -42,7 +42,7 @@ export default async function ReviewPage() {
                   <ActionButton
                     key={id}
                     action={labelNote.bind(null, next.id, id)}
-                    className="min-h-11 rounded-lg border border-line bg-surface px-4 py-2 font-medium break-words disabled:opacity-60"
+                    className={smallButton}
                   >
                     {name}
                   </ActionButton>

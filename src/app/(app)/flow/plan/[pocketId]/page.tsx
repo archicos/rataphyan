@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
 import { NameForm } from "@/components/name-form";
-import { secondaryButton, textLink } from "@/components/ui";
+import { dangerButton, heading, listCard, secondaryButton, textLink } from "@/components/ui";
 import { formatMonth, isMonth, monthOf, today } from "@/lib/dates";
 import { getPockets } from "@/lib/flow/queries";
 import {
@@ -30,7 +30,7 @@ export default async function PocketPage(props: PageProps<"/flow/plan/[pocketId]
           Kembali ke alokasi
         </Link>
       </p>
-      <h1 className="text-2xl font-bold tracking-tight break-words">{pocket.name}</h1>
+      <h1 className={`break-words ${heading}`}>{pocket.name}</h1>
       <p className="mt-1 text-sm text-muted">
         Pos {pocket.kind === "saving" ? "tabungan" : "pengeluaran"}
         {pocket.archived_from && `, diarsipkan mulai ${formatMonth(monthOf(pocket.archived_from))}`}
@@ -46,7 +46,7 @@ export default async function PocketPage(props: PageProps<"/flow/plan/[pocketId]
       <section className="mt-10 max-w-xl">
         <h2 className="font-semibold">Subkategori</h2>
         {pocket.subcategories.length > 0 && (
-          <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-surface">
+          <ul className={`mt-3 ${listCard}`}>
             {pocket.subcategories.map((item) => (
               <li key={item.id} className="flex items-center justify-between gap-4 px-5 py-1.5">
                 <span className={`min-w-0 break-words ${item.archived ? "text-muted" : ""}`}>
@@ -89,7 +89,7 @@ export default async function PocketPage(props: PageProps<"/flow/plan/[pocketId]
           <ActionButton
             action={deletePocket.bind(null, pocket.id)}
             confirm={`Hapus pos ${pocket.name} beserta subkategori dan alokasinya?`}
-            className="min-h-11 font-medium text-danger"
+            className={dangerButton}
           >
             Hapus pos
           </ActionButton>

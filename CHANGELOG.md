@@ -3,6 +3,12 @@
 Halaman Versions di aplikasi membaca file ini. Format setiap versi:
 judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 
+## 0.5.1 - 2026-12-29
+- Tampilan baru: warna khas untuk Flow, Rhythm, dan Stash, dalam mode terang dan gelap
+- Home menampilkan sisa uang bulan ini, rencana hari ini, dan isi Inbox
+- Ikon menyesuaikan nama pos, rutinitas, dan label
+- Tanda selesai langsung berubah saat ditekan, tanpa menunggu tersimpan
+
 ## 0.5.0 - 2026-12-29
 - Rutinitas harian, mingguan, dan bulanan yang muncul sendiri di Rhythm
 - Tandai selesai atau lewati, termasuk untuk hari sebelumnya

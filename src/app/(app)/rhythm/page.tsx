@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import {
+  CalendarDays,
+  CalendarRange,
+  CircleAlert,
+  Download,
+  ListTodo,
+  Palmtree,
+  Sun,
+  Target,
+  Ticket,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
-import { textLink } from "@/components/ui";
+import { ArrowLink } from "@/components/arrow-link";
+import { EmptyState } from "@/components/empty-state";
+import { Segmented } from "@/components/segmented";
+import { heading, listCard, textLink } from "@/components/ui";
 import { isDate, today as getToday } from "@/lib/dates";
 import {
   dateLabel,
@@ -24,11 +39,10 @@ import { TaskRow } from "./task-row";
 export const metadata: Metadata = { title: "Rhythm" };
 
 const tabs = [
-  { scope: "day", name: "Hari ini" },
-  { scope: "week", name: "Minggu" },
-  { scope: "month", name: "Bulan" },
+  { scope: "day", name: "Hari ini", icon: Sun },
+  { scope: "week", name: "Minggu", icon: CalendarRange },
+  { scope: "month", name: "Bulan", icon: CalendarDays },
 ] as const;
-const arrow = "flex size-11 shrink-0 items-center justify-center rounded-lg text-xl hover:bg-surface";
 
 export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">) {
   const params = await searchParams;
@@ -54,10 +68,10 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
       `${a.period_start}${a.event_time ?? ""}`.localeCompare(`${b.period_start}${b.event_time ?? ""}`),
     );
   const groups = [
-    { name: "Acara", items: events },
-    { name: "Goal", items: tasks.filter((task) => task.kind === "goal" && !task.weekend) },
-    { name: "Tugas", items: tasks.filter((task) => task.kind === "task" && !task.weekend) },
-    { name: "Akhir pekan", items: tasks.filter((task) => task.weekend) },
+    { name: "Acara", icon: Ticket, items: events },
+    { name: "Goal", icon: Target, items: tasks.filter((task) => task.kind === "goal" && !task.weekend) },
+    { name: "Tugas", icon: ListTodo, items: tasks.filter((task) => task.kind === "task" && !task.weekend) },
+    { name: "Akhir pekan", icon: Palmtree, items: tasks.filter((task) => task.weekend) },
   ].filter((group) => group.items.length > 0);
   const label = periodLabel(period, today);
   const [previous, next] = [shift(period, -1), shift(period, 1)];
@@ -65,29 +79,20 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
   return (
     <>
       <RefreshOnNewDay date={today} />
-      <nav aria-label="Cakupan" className="flex gap-2">
-        {tabs.map((tab) => (
-          <Link
-            key={tab.scope}
-            href={`/rhythm?tab=${tab.scope}`}
-            aria-current={tab.scope === scope ? "page" : undefined}
-            className={`flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium ${
-              tab.scope === scope ? "border-accent bg-accent text-on-accent" : "border-line bg-surface"
-            }`}
-          >
-            {tab.name}
-          </Link>
-        ))}
-      </nav>
+      <Segmented
+        label="Cakupan"
+        items={tabs.map((tab) => ({
+          href: `/rhythm?tab=${tab.scope}`,
+          label: tab.name,
+          icon: tab.icon,
+          active: tab.scope === scope,
+        }))}
+      />
 
       <div className="mt-4 -ml-3 flex items-center gap-1">
-        <Link href={href(previous)} aria-label={periodLabel(previous, today)} className={arrow}>
-          ‹
-        </Link>
-        <h1 className="min-w-0 text-2xl font-bold tracking-tight">{label}</h1>
-        <Link href={href(next)} aria-label={periodLabel(next, today)} className={arrow}>
-          ›
-        </Link>
+        <ArrowLink to="previous" href={href(previous)} label={periodLabel(previous, today)} />
+        <h1 className={`min-w-0 ${heading}`}>{label}</h1>
+        <ArrowLink to="next" href={href(next)} label={periodLabel(next, today)} />
       </div>
       <p className="text-sm text-muted">
         {label !== dateLabel(period) && dateLabel(period)}
@@ -109,19 +114,23 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
         <RoutineSection items={routinesFor(routines, period, today)} scope={scope} today={today} />
       )}
       {overdue.length > 0 && (
-        <TaskSection name={`Belum beres (${overdue.length})`} tasks={overdue} today={today} showPeriod />
+        <TaskSection
+          name={`Belum beres (${overdue.length})`}
+          icon={CircleAlert}
+          tasks={overdue} today={today} showPeriod />
       )}
-      {groups.map(({ name, items }) => (
+      {groups.map(({ name, icon, items }) => (
         <TaskSection
           key={name}
           name={name}
+          icon={icon}
           tasks={items}
           today={today}
           showPeriod={name === "Acara" && scope !== "day"}
         />
       ))}
       {tasks.length === 0 && (
-        <p className="mt-8 text-muted">Belum ada tugas untuk {label.toLowerCase()}.</p>
+        <EmptyState icon={ListTodo}>Belum ada tugas untuk {label.toLowerCase()}.</EmptyState>
       )}
 
       {moved.length > 0 && (
@@ -140,7 +149,8 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
       )}
 
       <p className="mt-10 text-sm">
-        <a href="/rhythm/export" download className={textLink}>
+        <a href="/rhythm/export" download className={`inline-flex items-center gap-2 ${textLink}`}>
+          <Download aria-hidden="true" className="size-4" />
           Unduh semua (CSV)
         </a>
       </p>
@@ -148,11 +158,15 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
   );
 }
 
-function TaskSection(props: { name: string; tasks: Task[]; today: string; showPeriod?: boolean }) {
+function TaskSection(props: { name: string; icon: LucideIcon; tasks: Task[]; today: string; showPeriod?: boolean }) {
+  const Icon = props.icon;
   return (
     <section className="mt-8">
-      <h2 className="font-semibold">{props.name}</h2>
-      <ul className="mt-2 divide-y divide-line rounded-xl border border-line bg-surface">
+      <h2 className="flex items-center gap-2 font-semibold">
+        <Icon aria-hidden="true" className="size-4 text-accent" />
+        {props.name}
+      </h2>
+      <ul className={`mt-2 ${listCard}`}>
         {props.tasks.map((task) => (
           <TaskRow key={task.id} task={task} today={props.today} showPeriod={props.showPeriod} />
         ))}

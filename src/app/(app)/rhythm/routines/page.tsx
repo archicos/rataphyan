@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { textLink } from "@/components/ui";
+import { heading, listCard, textLink } from "@/components/ui";
+import { IconBadge, NameIcon } from "@/components/name-icon";
 import { today as getToday } from "@/lib/dates";
 import { getRoutines } from "@/lib/rhythm/routine-queries";
 import {
@@ -28,7 +29,7 @@ export default async function RoutinesPage() {
           Kembali ke Rhythm
         </Link>
       </p>
-      <h1 className="text-2xl font-bold tracking-tight">Atur rutinitas</h1>
+      <h1 className={heading}>Atur rutinitas</h1>
       {active.length > 0 && <RoutineList routines={active} today={today} />}
 
       <section className="mt-10">
@@ -55,17 +56,22 @@ export default async function RoutinesPage() {
 
 function RoutineList({ routines, today }: { routines: Routine[]; today: string }) {
   return (
-    <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
+    <ul className={`mt-4 ${listCard}`}>
       {routines.map((routine) => {
         const schedule = currentSchedule(routine, today);
         const { current } = streaks(routine, today);
         return (
           <li key={routine.id}>
-            <Link href={`/rhythm/routines/${routine.id}`} className="block px-5 py-3">
-              <span className="block font-medium break-words">{routine.name}</span>
-              <span className="block text-sm text-muted">
-                {schedule ? scheduleLabel(routine.frequency, schedule.days) : frequencyLabels[routine.frequency]}
-                {current > 0 && `. Streak ${current} ${unitLabels[routine.frequency]}`}
+            <Link href={`/rhythm/routines/${routine.id}`} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-soft">
+              <IconBadge>
+                <NameIcon name={routine.name} />
+              </IconBadge>
+              <span className="min-w-0">
+                <span className="block font-medium break-words">{routine.name}</span>
+                <span className="block text-sm text-muted">
+                  {schedule ? scheduleLabel(routine.frequency, schedule.days) : frequencyLabels[routine.frequency]}
+                  {current > 0 && `. Streak ${current} ${unitLabels[routine.frequency]}`}
+                </span>
               </span>
             </Link>
           </li>

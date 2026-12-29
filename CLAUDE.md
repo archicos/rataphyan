@@ -19,7 +19,7 @@ Stack: Next.js (App Router) + TypeScript + Tailwind, Supabase, Vercel.
 - `src/lib/rhythm/routines.ts`: jadwal, status, dan streak rutinitas tanpa database, `routine-queries.ts` membaca database
 - Fitur lain hanya memakai Stash lewat `stash/queries.ts` dan `stash/service.ts`
 - `supabase/migrations/`: skema database, dijalankan pemilik lewat SQL Editor
-- `src/lib/`: kode bersama, `src/components/`: komponen bersama
+- `src/lib/`: kode bersama, `src/components/`: komponen bersama. Gaya yang berulang ada di `components/ui.ts`, warna di `app/globals.css`
 
 ## Baca sebelum bekerja
 - `docs/requirements.md`: perilaku setiap fitur. Baca bagian fitur yang akan disentuh.

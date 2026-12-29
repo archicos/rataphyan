@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { field, primaryButton } from "@/components/ui";
@@ -37,6 +38,7 @@ export function QuickAdd({ when, period, label }: { when: string; period: Period
           className={field}
         />
         <button disabled={pending} className={primaryButton}>
+          <Plus aria-hidden="true" className="-ml-1 size-5" />
           Tambah
         </button>
       </div>

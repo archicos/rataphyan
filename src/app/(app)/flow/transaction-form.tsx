@@ -1,8 +1,10 @@
 "use client";
 
+import { ArrowDownLeft, ArrowUpRight, PiggyBank, Undo2 } from "lucide-react";
 import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { MoneyInput } from "@/components/money-input";
+import { NameIcon } from "@/components/name-icon";
 import { chip, field, primaryButton, secondaryButton } from "@/components/ui";
 import {
   pocketKindFor,
@@ -13,6 +15,8 @@ import {
 } from "@/lib/flow/types";
 import { groupDigits } from "@/lib/money";
 import { saveTransaction } from "./actions";
+
+const typeIcons = { expense: ArrowUpRight, income: ArrowDownLeft, saving_in: PiggyBank, saving_out: Undo2 };
 
 type Values = Omit<Transaction, "id" | "amount"> & { id: string | null; amount: number | null };
 
@@ -38,7 +42,9 @@ export function TransactionForm({ initial, pockets }: { initial: Values; pockets
       <fieldset>
         <legend className="text-sm font-medium">Jenis</legend>
         <div className="mt-1.5 flex flex-wrap gap-2">
-          {(Object.keys(typeLabels) as TransactionType[]).map((value) => (
+          {(Object.keys(typeLabels) as TransactionType[]).map((value) => {
+            const Icon = typeIcons[value];
+            return (
             <label key={value} className={chip}>
               <input
                 type="radio"
@@ -48,9 +54,11 @@ export function TransactionForm({ initial, pockets }: { initial: Values; pockets
                 onChange={() => setType(value)}
                 className="sr-only"
               />
-              {typeLabels[value]}
+              <Icon aria-hidden="true" className="size-4" />
+              <span>{typeLabels[value]}</span>
             </label>
-          ))}
+            );
+          })}
         </div>
       </fieldset>
 
@@ -85,7 +93,8 @@ export function TransactionForm({ initial, pockets }: { initial: Values; pockets
                     required
                     className="sr-only"
                   />
-                  {item.name}
+                  <NameIcon name={item.name} className="size-4" />
+                  <span>{item.name}</span>
                 </label>
               ))}
             </div>

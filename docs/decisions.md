@@ -38,3 +38,6 @@ Konsekuensi: paket gratis Supabase tidak menyediakan backup yang bisa diunduh, d
 
 ## 9. Riwayat perpindahan ditulis oleh database
 **Status: disetujui.** Trigger di tabel `tasks` mengisi `task_moves` setiap kali periode berubah. Tugas dan riwayatnya berubah dalam satu transaksi, jadi tidak mungkin salah satunya saja yang tersimpan. Jumlah penundaan dihitung dari riwayat ini.
+
+## 10. Satu warna per fitur
+Flow hijau, Rhythm indigo, Stash oranye. Komponen memakai token `accent`, dan `data-feature` menentukan warnanya, jadi komponen bersama tidak perlu tahu sedang dipakai di fitur mana. Merah hanya untuk kelebihan pengeluaran, kesalahan, dan penghapusan. Ikon dipilih dari kata dalam nama pos atau rutinitas (`name-icon.tsx`), bukan disimpan di database.

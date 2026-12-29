@@ -140,7 +140,7 @@ export function TaskForm(props: {
           value={details}
           onChange={(event) => setDetails(event.target.value)}
           maxLength={10_000}
-          className="mt-1.5 block field-sizing-content max-h-[50dvh] min-h-24 w-full rounded-lg border border-line bg-surface p-3 text-base font-normal text-ink"
+          className="mt-1.5 block field-sizing-content max-h-[50dvh] min-h-24 w-full rounded-xl border border-line bg-surface p-3 text-base font-normal text-ink"
         />
       </label>
 
