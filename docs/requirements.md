@@ -61,10 +61,12 @@ Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan beri
 - Catatan Stash bisa dijadikan tugas. Catatannya diarsipkan dan tetap terhubung. Tugas yang disimpan kembali ke Stash mengeluarkan catatan asalnya dari arsip.
 
 ### Rutinitas
-- Pengganti "mandatory task", terpisah dari tugas biasa. Frekuensi harian, mingguan, atau bulanan.
-- Muncul otomatis pada periodenya. Hanya tanda selesai atau dilewati yang disimpan.
-- Streak dihitung per periode. Rutinitas yang terlewat tidak menumpuk ke hari berikutnya.
-- Mengubah atau menghentikan rutinitas tidak menghapus riwayatnya.
+- Pengganti "mandatory task", terpisah dari tugas biasa. Frekuensi harian (hari tertentu bisa dipilih), mingguan, atau bulanan. Frekuensi tidak bisa diganti setelah dibuat.
+- Muncul otomatis di tab sesuai frekuensinya. Yang mingguan dan bulanan bisa diberi hari atau tanggal mulai, lalu juga muncul di Hari ini sejak saat itu sampai ditandai atau periodenya berakhir. Tanggal 31 berarti hari terakhir di bulan yang lebih pendek.
+- Hanya tanda selesai atau dilewati yang disimpan. Tanda bisa diberikan untuk periode yang sudah lewat, tidak untuk yang akan datang.
+- Streak dihitung per periode. Periode terjadwal yang lewat tanpa tanda memutus streak. Dilewati, tidak dijadwalkan, dihentikan, dan periode yang masih berjalan tidak menambah dan tidak memutus.
+- Yang terlewat tidak menumpuk ke hari berikutnya dan tidak masuk "Belum beres".
+- Perubahan jadwal berlaku mulai hari itu. Menghentikan rutinitas tidak menghapus riwayatnya. Hapus permanen hanya untuk yang sudah dihentikan.
 
 ## Stash: catatan
 - Wajib hanya isi teks. Tidak ada judul terpisah: baris pertama menjadi judul di daftar.
@@ -78,7 +80,7 @@ Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan beri
 ## Umum
 - Home: sisa uang per pos, tugas dan rutinitas hari ini, tombol `+`.
 - Login satu pemilik. Pendaftaran umum ditutup.
-- Ekspor data ke file. Tersedia untuk transaksi Flow sejak 0.2, catatan Stash sejak 0.3, dan tugas Rhythm sejak 0.4 (CSV).
+- Ekspor data ke file. Tersedia untuk transaksi Flow sejak 0.2, catatan Stash sejak 0.3, tugas Rhythm sejak 0.4, dan riwayat rutinitas sejak 0.5 (CSV).
 - Halaman Versions: nomor versi, tanggal, dan perubahan, dibaca dari `CHANGELOG.md`.
 
 ## Di luar cakupan sekarang

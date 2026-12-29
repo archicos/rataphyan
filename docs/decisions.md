@@ -22,7 +22,7 @@ Konsekuensi: paket gratis Supabase tidak menyediakan backup yang bisa diunduh, d
 **Status: disetujui.** Bukan satu baris bulanan yang nilainya ditambah. Total bulanan selalu bisa dihitung dari transaksi, sedangkan total yang ditambah-tambah tidak bisa ditelusuri saat salah.
 
 ## 5. Rutinitas dihitung, bukan dibuat setiap hari
-**Status: disetujui.** Database menyimpan aturan rutinitas dan catatan penyelesaiannya. Tidak perlu proses terjadwal yang membuat baris baru tiap tengah malam.
+**Status: disetujui.** Database menyimpan aturan rutinitas dan catatan penyelesaiannya. Tidak perlu proses terjadwal yang membuat baris baru tiap tengah malam. Aturannya disimpan per tanggal mulai berlaku (`routine_schedules`), seperti alokasi di nomor 8, supaya perubahan jadwal tidak mengubah streak lama.
 
 ## 6. Login diperiksa di server
 **Status: disetujui.** Kunci Supabase hanya dibaca di server dan sesi disimpan di cookie yang tidak bisa dibaca JavaScript. `src/proxy.ts` mengarahkan pengunjung yang belum login, dan setiap halaman tetap memanggil `requireUser()` sebagai pemeriksaan kedua.

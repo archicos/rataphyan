@@ -6,12 +6,14 @@ export type Period = { scope: Scope; start: string };
 
 export const isScope = (value: string): value is Scope => ["day", "week", "month"].includes(value);
 
+/** 1 = Senin, 7 = Minggu. */
+export const weekdayOf = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay() || 7;
+
 /** Periode yang memuat tanggal ini. */
 export function periodOf(scope: Scope, date: string): Period {
   if (scope === "day") return { scope, start: date };
   if (scope === "month") return { scope, start: firstDay(monthOf(date)) };
-  const weekday = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7; // Senin = 0
-  return { scope, start: addDays(date, -weekday) };
+  return { scope, start: addDays(date, 1 - weekdayOf(date)) };
 }
 
 export function shift({ scope, start }: Period, count: number): Period {

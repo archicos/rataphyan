@@ -3,6 +3,13 @@
 Halaman Versions di aplikasi membaca file ini. Format setiap versi:
 judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 
+## 0.5.0 - 2026-12-29
+- Rutinitas harian, mingguan, dan bulanan yang muncul sendiri di Rhythm
+- Tandai selesai atau lewati, termasuk untuk hari sebelumnya
+- Streak sekarang, streak terpanjang, dan riwayat terakhir setiap rutinitas
+- Rutinitas bisa diubah jadwalnya, dihentikan, dan diaktifkan lagi tanpa mengubah riwayat
+- Unduh riwayat rutinitas sebagai CSV
+
 ## 0.4.0 - 2026-12-29
 - Rhythm: tugas, goal, dan acara untuk hari, minggu, dan bulan
 - Tambah tugas cukup dengan nama, dan tandai selesai dengan satu ketukan

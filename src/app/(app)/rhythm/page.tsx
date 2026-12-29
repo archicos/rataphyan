@@ -13,9 +13,12 @@ import {
   type Period,
 } from "@/lib/rhythm/periods";
 import { getMovedTasks, getOverdueTasks, getTasks } from "@/lib/rhythm/queries";
+import { getRoutines } from "@/lib/rhythm/routine-queries";
+import { routinesFor } from "@/lib/rhythm/routines";
 import type { Task } from "@/lib/rhythm/types";
 import { QuickAdd } from "./quick-add";
 import { RefreshOnNewDay } from "./refresh-on-new-day";
+import { RoutineSection } from "./routine-section";
 import { TaskRow } from "./task-row";
 
 export const metadata: Metadata = { title: "Rhythm" };
@@ -39,10 +42,11 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
   const href = (to: Period) =>
     samePeriod(to, current) ? `/rhythm?tab=${to.scope}` : `/rhythm?tab=${to.scope}&date=${to.start}`;
 
-  const [tasks, moved, overdue] = await Promise.all([
+  const [tasks, moved, overdue, routines] = await Promise.all([
     getTasks(period),
     getMovedTasks(period),
     scope === "day" && isCurrent ? getOverdueTasks(today) : [],
+    getRoutines(),
   ]);
   const events = tasks
     .filter((task) => task.kind === "event")
@@ -101,6 +105,9 @@ export default async function RhythmPage({ searchParams }: PageProps<"/rhythm">)
         label={`Tugas untuk ${label.toLowerCase()}`}
       />
 
+      {period.start <= today && (
+        <RoutineSection items={routinesFor(routines, period, today)} scope={scope} today={today} />
+      )}
       {overdue.length > 0 && (
         <TaskSection name={`Belum beres (${overdue.length})`} tasks={overdue} today={today} showPeriod />
       )}

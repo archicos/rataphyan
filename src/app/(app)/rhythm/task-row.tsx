@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ActionButton } from "@/components/action-button";
+import { CheckCircle, checkButton } from "@/components/check-circle";
 import { formatDate } from "@/lib/dates";
 import { periodLabel } from "@/lib/rhythm/periods";
 import { isOpen, needsDecision, periodFrom, postponements } from "@/lib/rhythm/tasks";
@@ -23,19 +24,9 @@ export function TaskRow(props: { task: Task; today: string; showPeriod?: boolean
       <ActionButton
         action={setStatus.bind(null, task.id, done ? "not_started" : "completed")}
         label={done ? `Batalkan selesai: ${task.title}` : `Selesai: ${task.title}`}
-        className="group flex size-11 items-center justify-center disabled:opacity-60"
+        className={checkButton}
       >
-        <span
-          className={`flex size-6 items-center justify-center rounded-full border-2 ${
-            done ? "border-accent bg-accent text-on-accent" : "border-muted group-hover:border-accent"
-          }`}
-        >
-          {done && (
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12.5 10 17l9-10" />
-            </svg>
-          )}
-        </span>
+        <CheckCircle checked={done} />
       </ActionButton>
       <Link href={`/rhythm/${task.id}`} className="min-w-0 flex-1 py-2.5">
         <span className={`block break-words ${open ? "font-medium" : "text-muted line-through"}`}>
