@@ -32,3 +32,6 @@ Konsekuensi: paket gratis Supabase tidak menyediakan backup yang bisa diunduh, d
 - Data pengguna hanya ada di database Supabase, dilindungi login dan Row Level Security.
 - Kunci disimpan di environment variable Vercel dan `.env.local`, yang diabaikan git.
 - Portfolio memakai data karangan untuk screenshot atau demo.
+
+## 8. Alokasi disimpan sebagai perubahan
+**Status: disetujui.** Tabel `allocations` dan `month_plans` hanya menyimpan bulan saat nilainya berubah. Bulan lain memakai baris terakhir sebelumnya. Tidak perlu proses penyalinan tiap awal bulan, dan riwayat lama tidak berubah.

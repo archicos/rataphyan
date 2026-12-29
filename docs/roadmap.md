@@ -2,7 +2,7 @@
 
 Setiap versi harus bisa dipakai sehari-hari. Urutan boleh berubah setelah ada pengalaman memakai.
 
-**Sekarang:** kode 0.1 selesai, menunggu Supabase dan Vercel disiapkan (`docs/setup.md`).
+**Sekarang:** 0.1 sudah online. 0.2 dicoba di branch `flow` sebelum digabung ke `main`.
 
 | Versi | Isi | Selesai jika |
 |---|---|---|

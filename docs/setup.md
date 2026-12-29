@@ -10,6 +10,12 @@ Cukup dilakukan sekali. Nama menu bisa sedikit berbeda karena kedua situs sering
 
 Jangan pernah memakai atau membagikan **secret key**. Aplikasi ini tidak membutuhkannya.
 
+### Membuat dan memperbarui tabel
+Setiap perubahan database ada di `supabase/migrations/`. Jalankan file yang belum pernah dijalankan, satu kali, sesuai urutan nama:
+1. Buka **SQL Editor** di Supabase, lalu buat query baru.
+2. Tempel seluruh isi file, lalu klik **Run**.
+3. Jalankan sebelum memakai versi aplikasi yang membutuhkannya.
+
 ## 2. Vercel (deploy)
 1. Buat akun di https://vercel.com memakai akun GitHub.
 2. Impor repo `rataphyan`. Pengaturan Next.js terdeteksi otomatis.
@@ -26,4 +32,4 @@ Buka alamat dari Vercel di HP dan login.
 - **iPhone (Safari):** tombol Bagikan, lalu Tambah ke Layar Utama.
 
 ## Menjalankan di laptop (opsional)
-Butuh Node.js 20.9 atau lebih baru. Salin `.env.example` menjadi `.env.local`, isi nilainya, lalu jalankan `npm install` dan `npm run dev`.
+Butuh Node.js 22 atau lebih baru. Salin `.env.example` menjadi `.env.local`, isi nilainya, lalu jalankan `npm install` dan `npm run dev`.

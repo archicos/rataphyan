@@ -11,6 +11,7 @@ Nama fitur: **Flow** (keuangan), **Rhythm** (tugas), **Stash** (catatan). Nama f
 ## Flow: keuangan
 
 ### Konsep
+- **Bulan** dimulai tanggal 1.
 - **Pos**: wadah alokasi bulanan. Jenisnya `pengeluaran` atau `tabungan`.
 - **Subkategori** (opsional): rincian di dalam pos, misalnya Makan > Nongkrong.
 - **Alokasi**: rencana per pos per bulan, berupa nominal tetap atau persen dari pemasukan rencana.
@@ -22,13 +23,13 @@ Nama fitur: **Flow** (keuangan), **Rhythm** (tugas), **Stash** (catatan). Nama f
 - Jika lupa mencatat, pengguna boleh memasukkan satu transaksi gabungan untuk beberapa hari, dengan tanda "gabungan".
 - Biaya tetap bulanan disimpan sebagai templat. Aplikasi mengusulkannya tiap bulan dan pengguna cukup mengonfirmasi.
 - Satu biaya hanya boleh masuk satu pos, supaya tidak terhitung dua kali.
-- Bulan baru menyalin alokasi bulan sebelumnya. Mengubah alokasi berlaku mulai bulan yang dipilih dan tidak mengubah bulan yang sudah lewat.
-- Pos yang sudah punya transaksi diarsipkan, tidak dihapus.
+- Alokasi dan pemasukan rencana berlaku mulai bulan yang dipilih sampai diubah lagi. Bulan sebelumnya tidak berubah.
+- Pos diarsipkan mulai bulan tertentu. Pos hanya bisa dihapus jika belum punya transaksi.
 - Aplikasi menampilkan pemasukan yang belum dialokasikan, atau peringatan jika alokasi melebihi pemasukan.
 
 ### Rencana dan realisasi
 - `selisih = realisasi - alokasi`, dalam rupiah dan persen. Jika alokasi nol, persen tidak ditampilkan.
-- Pos pengeluaran: selisih positif berarti boros. Pos tabungan: selisih negatif berarti kurang menabung. Warna mengikuti arti ini, bukan tanda angkanya.
+- Pos pengeluaran: selisih positif berarti boros. Pos tabungan: selisih negatif berarti kurang menabung. Warna mengikuti arti ini, bukan tanda angkanya. Kekurangan tabungan baru dinilai setelah bulannya selesai.
 - Selama bulan berjalan, yang ditonjolkan adalah sisa uang per pos.
 - Grafik batang per pos: alokasi dan realisasi berdampingan. Pos dengan kelebihan terbesar ditampilkan paling atas.
 
@@ -73,7 +74,7 @@ Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan beri
 ## Umum
 - Home: sisa uang per pos, tugas dan rutinitas hari ini, tombol `+`.
 - Login satu pemilik. Pendaftaran umum ditutup.
-- Ekspor semua data ke file.
+- Ekspor data ke file. Sejak 0.2 tersedia untuk transaksi Flow (CSV).
 - Halaman Versions: nomor versi, tanggal, dan perubahan, dibaca dari `CHANGELOG.md`.
 
 ## Di luar cakupan sekarang

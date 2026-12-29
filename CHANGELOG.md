@@ -3,6 +3,14 @@
 Halaman Versions di aplikasi membaca file ini. Format setiap versi:
 judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 
+## 0.2.0 - 2026-12-29
+- Flow: catat pemasukan, pengeluaran, dan tabungan per transaksi
+- Alokasi bulanan per pos, dengan nominal atau persen
+- Sisa dan selisih per pos, yang paling boros di atas
+- Pos dan subkategori bisa ditambah, diubah nama, dan diarsipkan
+- Unduh semua transaksi sebagai CSV
+- Tombol Catat di semua halaman
+
 ## 0.1.0 - 2026-12-29
 - Login dengan email dan kata sandi
 - Kerangka halaman Home, Flow, Rhythm, dan Stash

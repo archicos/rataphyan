@@ -3,8 +3,9 @@
 import { useActionState } from "react";
 import { login } from "./actions";
 
-const field =
-  "mt-1.5 block h-12 w-full rounded-lg border border-line bg-surface px-3 text-base text-ink";
+import { field as baseField, primaryButton } from "@/components/ui";
+
+const field = `mt-1.5 ${baseField}`;
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, null);
@@ -39,7 +40,7 @@ export function LoginForm() {
       )}
       <button
         disabled={pending}
-        className="h-12 w-full rounded-lg bg-accent font-semibold text-on-accent disabled:opacity-60"
+        className={`${primaryButton} w-full`}
       >
         {pending ? "Memeriksa..." : "Masuk"}
       </button>

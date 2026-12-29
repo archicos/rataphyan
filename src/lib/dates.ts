@@ -1,0 +1,31 @@
+/** Tanggal hari ini di Jakarta, format YYYY-MM-DD. */
+export function today(now = new Date()): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta" }).format(now);
+}
+
+export const monthOf = (date: string) => date.slice(0, 7);
+
+/** Bulan ditulis YYYY-MM di aplikasi dan sebagai tanggal 1 di database. */
+export const firstDay = (month: string) => `${month}-01`;
+
+export function addMonths(month: string, count: number): string {
+  const [year, index] = month.split("-").map(Number);
+  return new Date(Date.UTC(year, index - 1 + count, 1)).toISOString().slice(0, 7);
+}
+
+export function isDate(value: string): boolean {
+  if (!/^20\d{2}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+export const isMonth = (value: string) => isDate(`${value}-01`);
+
+const format = (options: Intl.DateTimeFormatOptions) => {
+  const formatter = new Intl.DateTimeFormat("id-ID", { ...options, timeZone: "UTC" });
+  return (date: string) => formatter.format(new Date(`${date}T00:00:00Z`));
+};
+
+export const formatDate = format({ weekday: "long", day: "numeric", month: "long" });
+const formatMonthDate = format({ month: "long", year: "numeric" });
+export const formatMonth = (month: string) => formatMonthDate(firstDay(month));
