@@ -10,6 +10,7 @@ judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 - Pos dan subkategori bisa ditambah, diubah nama, dan diarsipkan
 - Unduh semua transaksi sebagai CSV
 - Tombol Catat di semua halaman
+- Pesan yang jelas jika pengaturan Supabase salah, bukan Internal Server Error
 
 ## 0.1.0 - 2026-12-29
 - Login dengan email dan kata sandi

@@ -15,8 +15,9 @@ export default async function LoginPage() {
         <LoginForm />
       ) : (
         <p role="alert" className="mt-8 rounded-lg border border-line bg-surface p-4 text-sm">
-          Aplikasi belum terhubung ke Supabase. Isi <code>SUPABASE_URL</code> dan{" "}
-          <code>SUPABASE_PUBLISHABLE_KEY</code> sesuai panduan di <code>docs/setup.md</code>.
+          Aplikasi belum terhubung ke Supabase. Pastikan <code>SUPABASE_URL</code> terisi dan diawali{" "}
+          <code>https://</code>, dan <code>SUPABASE_PUBLISHABLE_KEY</code> tidak kosong. Setelah
+          diperbaiki, lakukan deploy ulang. Panduannya ada di <code>docs/setup.md</code>.
         </p>
       )}
     </main>
