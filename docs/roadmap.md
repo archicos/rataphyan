@@ -2,7 +2,7 @@
 
 Setiap versi harus bisa dipakai sehari-hari. Urutan boleh berubah setelah ada pengalaman memakai.
 
-**Sekarang:** 0.3 sudah online dan mulai dipakai. 0.4 dicoba di branch `rhythm` sebelum digabung ke `main`.
+**Sekarang:** 0.4 sudah online dan mulai dipakai. Berikutnya 0.5 (rutinitas dan streak).
 
 | Versi | Isi | Selesai jika |
 |---|---|---|
