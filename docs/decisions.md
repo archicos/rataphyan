@@ -26,3 +26,9 @@ Konsekuensi: paket gratis Supabase tidak menyediakan backup yang bisa diunduh, d
 
 ## 6. Login diperiksa di server
 **Status: disetujui.** Kunci Supabase hanya dibaca di server dan sesi disimpan di cookie yang tidak bisa dibaca JavaScript. `src/proxy.ts` mengarahkan pengunjung yang belum login, dan setiap halaman tetap memanggil `requireUser()` sebagai pemeriksaan kedua.
+
+## 7. Kode publik, data privat
+**Status: disetujui.** Repo dibuka sebagai portfolio, jadi keamanan tidak boleh bergantung pada kode yang disembunyikan.
+- Data pengguna hanya ada di database Supabase, dilindungi login dan Row Level Security.
+- Kunci disimpan di environment variable Vercel dan `.env.local`, yang diabaikan git.
+- Portfolio memakai data karangan untuk screenshot atau demo.

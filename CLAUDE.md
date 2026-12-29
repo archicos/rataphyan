@@ -29,7 +29,10 @@ Stack: Next.js (App Router) + TypeScript + Tailwind, Supabase, Vercel.
 - Jika permintaan bertentangan dengan dokumen atau kurang baik untuk pengguna, katakan sebelum mengerjakan.
 
 ## Aturan yang tidak boleh dilanggar
-- Repo ini publik. Jangan commit nominal keuangan asli, data pribadi, atau secret. Contoh dan data tes memakai angka karangan.
+- Repo ini publik (portfolio). Jangan commit nominal keuangan asli, data pribadi, atau secret, termasuk di dokumen, tes, migrasi, screenshot, dan pesan commit. Contoh memakai angka karangan. File pribadi disimpan di `/private/`, yang diabaikan git.
+- Alokasi, kategori, dan target milik pengguna diisi lewat aplikasi, tidak ditulis di kode atau data awal.
+- Commit hanya atas nama pemilik, tanpa atribusi AI (tanpa `Co-Authored-By`, tautan sesi, atau "Generated with"). Sebelum commit pertama di setiap sesi, jalankan:
+  `git config user.name archicos && git config user.email 104429357+archicos@users.noreply.github.com && git config commit.gpgsign false`
 - Uang disimpan sebagai integer rupiah, bukan float.
 - Total, selisih, dan streak dihitung dari data mentah, tidak disimpan sebagai angka yang ditambah-tambah.
 - Batas hari, minggu, dan bulan mengikuti zona waktu Asia/Jakarta. Minggu dimulai Senin.

@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# data pribadi: ekspor, backup, dan catatan lokal
+/private/
+/exports/
+*.backup
+*.dump
