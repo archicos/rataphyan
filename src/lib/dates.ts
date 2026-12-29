@@ -16,6 +16,12 @@ export function addMonths(month: string, count: number): string {
   return new Date(Date.UTC(year, index - 1 + count, 1)).toISOString().slice(0, 7);
 }
 
+export function addDays(date: string, count: number): string {
+  const result = new Date(`${date}T00:00:00Z`);
+  result.setUTCDate(result.getUTCDate() + count);
+  return result.toISOString().slice(0, 10);
+}
+
 export function isDate(value: string): boolean {
   if (!/^20\d{2}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
@@ -31,5 +37,6 @@ const format = (options: Intl.DateTimeFormatOptions) => {
 
 export const formatDate = format({ weekday: "long", day: "numeric", month: "long" });
 export const formatLongDate = format({ day: "numeric", month: "long", year: "numeric" });
+export const formatShortDate = format({ day: "numeric", month: "short" });
 const formatMonthDate = format({ month: "long", year: "numeric" });
 export const formatMonth = (month: string) => formatMonthDate(firstDay(month));

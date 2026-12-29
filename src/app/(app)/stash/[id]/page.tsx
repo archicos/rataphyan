@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
 import { secondaryButton, textLink } from "@/components/ui";
 import { dateOf, formatLongDate } from "@/lib/dates";
+import { getTasksFromNote } from "@/lib/rhythm/queries";
 import { getLabels, getNote } from "@/lib/stash/queries";
 import { isUuid } from "@/lib/uuid";
 import { archiveNote, deleteNote, pinNote } from "../actions";
@@ -14,7 +15,7 @@ export const metadata: Metadata = { title: "Ubah catatan" };
 export default async function NotePage({ params }: PageProps<"/stash/[id]">) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
-  const [note, labels] = await Promise.all([getNote(id), getLabels()]);
+  const [note, labels, tasks] = await Promise.all([getNote(id), getLabels(), getTasksFromNote(id)]);
   if (!note) notFound();
 
   return (
@@ -29,9 +30,20 @@ export default async function NotePage({ params }: PageProps<"/stash/[id]">) {
         Dibuat {formatLongDate(dateOf(note.created_at))}
         {note.archived_at && `, diarsipkan ${formatLongDate(dateOf(note.archived_at))}`}
       </p>
+      {tasks.map((task) => (
+        <p key={task.id} className="mt-1 text-sm break-words">
+          Dijadikan tugas:{" "}
+          <Link href={`/rhythm/${task.id}`} className={textLink}>
+            {task.title}
+          </Link>
+        </p>
+      ))}
       <NoteForm note={note} labels={labels} />
 
       <div className="mt-10 flex flex-wrap items-start gap-3">
+        <Link href={`/rhythm/new?note=${id}`} className={secondaryButton}>
+          Jadikan tugas
+        </Link>
         <ActionButton action={pinNote.bind(null, id, !note.pinned)} className={secondaryButton}>
           {note.pinned ? "Lepas sematan" : "Sematkan"}
         </ActionButton>

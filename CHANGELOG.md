@@ -3,6 +3,15 @@
 Halaman Versions di aplikasi membaca file ini. Format setiap versi:
 judul `## x.y.z - YYYY-MM-DD`, lalu daftar perubahan yang diawali `- `.
 
+## 0.4.0 - 2026-12-29
+- Rhythm: tugas, goal, dan acara untuk hari, minggu, dan bulan
+- Tambah tugas cukup dengan nama, dan tandai selesai dengan satu ketukan
+- Pindahkan tugas ke besok, minggu depan, atau bulan depan, dengan riwayatnya
+- Daftar Belum beres untuk tugas dari hari, minggu, dan bulan yang sudah lewat
+- Pertanyaan untuk tugas yang sudah ditunda tiga kali
+- Catatan Stash bisa dijadikan tugas
+- Unduh semua tugas sebagai CSV
+
 ## 0.3.0 - 2026-12-29
 - Stash: simpan catatan cepat ke Inbox, cukup dengan mengisi teks
 - Label untuk merapikan catatan, bisa ditambah, diubah nama, dan dihapus

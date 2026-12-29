@@ -35,3 +35,6 @@ Konsekuensi: paket gratis Supabase tidak menyediakan backup yang bisa diunduh, d
 
 ## 8. Alokasi disimpan sebagai perubahan
 **Status: disetujui.** Tabel `allocations` dan `month_plans` hanya menyimpan bulan saat nilainya berubah. Bulan lain memakai baris terakhir sebelumnya. Tidak perlu proses penyalinan tiap awal bulan, dan riwayat lama tidak berubah.
+
+## 9. Riwayat perpindahan ditulis oleh database
+**Status: disetujui.** Trigger di tabel `tasks` mengisi `task_moves` setiap kali periode berubah. Tugas dan riwayatnya berubah dalam satu transaksi, jadi tidak mungkin salah satunya saja yang tersimpan. Jumlah penundaan dihitung dari riwayat ini.

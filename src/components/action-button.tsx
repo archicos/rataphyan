@@ -10,6 +10,8 @@ export function ActionButton(props: {
   confirm?: string;
   className?: string;
   label?: string;
+  /** Untuk tombol pilihan: apakah sedang aktif. */
+  pressed?: boolean;
   children: React.ReactNode;
 }) {
   const [state, run, pending] = useActionState<State>(() => props.action(), null);
@@ -20,7 +22,7 @@ export function ActionButton(props: {
         if (props.confirm && !window.confirm(props.confirm)) event.preventDefault();
       }}
     >
-      <button disabled={pending} aria-label={props.label} className={props.className}>
+      <button disabled={pending} aria-label={props.label} aria-pressed={props.pressed} className={props.className}>
         {props.children}
       </button>
       {state?.error && (

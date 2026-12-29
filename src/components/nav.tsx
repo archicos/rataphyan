@@ -11,6 +11,11 @@ const items = [
   { href: "/stash", label: "Stash", icon: "M4 13 6.5 5h11L20 13v6H4zm0 0h5a3 3 0 0 0 6 0h5" },
 ];
 
+function captureHref(pathname: string) {
+  const feature = ["/stash", "/rhythm"].find((path) => pathname.startsWith(path)) ?? "/flow";
+  return `${feature}/new`;
+}
+
 export function Nav() {
   const pathname = usePathname();
   return (
@@ -29,8 +34,8 @@ export function Nav() {
           return (
             <li key={href} className="flex-1">
               <Link
-                // Catat membuka catatan dari Stash, dan transaksi dari halaman lain.
-                href={add ? (pathname.startsWith("/stash") ? "/stash/new" : "/flow/new") : href}
+                // Catat mengikuti fitur yang sedang dibuka. Dari halaman lain, mencatat transaksi.
+                href={add ? captureHref(pathname) : href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-16 flex-col items-center justify-center gap-1 text-xs md:h-11 md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-sm ${
                   active ? "font-bold text-accent md:bg-canvas" : "font-medium text-muted hover:text-ink"

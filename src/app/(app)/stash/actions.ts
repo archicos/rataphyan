@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { NOT_SAVED, parseName, type FormState } from "@/lib/form";
+import { setNoteArchived } from "@/lib/stash/service";
 import { parseNote } from "@/lib/stash/text";
 import { createClient } from "@/lib/supabase/server";
 
@@ -44,7 +45,6 @@ export async function saveNote(
 type Change = {
   label_id?: string;
   pinned?: boolean;
-  archived_at?: string | null;
   reviewed_at?: string;
 };
 
@@ -64,9 +64,10 @@ export async function pinNote(id: string, pinned: boolean) {
   return changeNote(id, { pinned });
 }
 
-/** Catatan yang dikembalikan dari arsip baru ditawarkan untuk ditinjau seminggu lagi. */
-export async function archiveNote(id: string, archived: boolean) {
-  return changeNote(id, archived ? { archived_at: now() } : { archived_at: null, reviewed_at: now() });
+export async function archiveNote(id: string, archived: boolean): Promise<FormState> {
+  if (!(await setNoteArchived(id, archived))) return NOT_SAVED;
+  refresh();
+  return { saved: true };
 }
 
 export async function skipNote(id: string) {

@@ -50,13 +50,15 @@ Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan beri
 ## Rhythm: tugas
 
 ### Tugas
-- Punya cakupan `hari`, `minggu`, atau `bulan`, dan jenis `tugas`, `goal`, atau `acara`. Acara bisa punya tanggal dan jam.
+- Punya cakupan `hari`, `minggu`, atau `bulan`, dan jenis `tugas`, `goal`, atau `acara`. Wajib hanya nama, waktu awalnya hari ini.
+- Acara selalu punya tanggal, jamnya opsional. Acara juga terlihat di minggu dan bulannya. Yang tanggalnya belum pasti ditulis sebagai tugas bulanan.
 - Rencana akhir pekan adalah tugas mingguan dengan tanda "akhir pekan".
 - Status: belum mulai, berjalan, selesai, batal.
-- "Pindahkan" adalah tindakan, bukan status: ke besok, minggu depan, atau bulan depan. Tugasnya tetap satu, periodenya berganti, dan riwayat perpindahan disimpan.
-- Riwayat periode lama tetap menunjukkan bahwa tugas itu dipindahkan.
-- Setelah tiga kali dipindahkan, aplikasi bertanya: kerjakan, batalkan, atau simpan ke Stash.
-- Tugas kemarin yang belum selesai muncul dalam satu daftar "belum beres", tidak dipindahkan diam-diam.
+- "Pindahkan" adalah tindakan, bukan status: ke hari ini, besok, minggu depan, atau bulan depan, dihitung dari hari ini. Tugasnya tetap satu, cakupan dan periodenya berganti, dan riwayatnya disimpan. Tugas yang ditunda kembali ke "belum mulai".
+- Periode lama tetap menunjukkan ke mana tugas itu dipindahkan.
+- Setelah tiga kali ditunda, aplikasi bertanya: kerjakan hari ini, batalkan, atau simpan ke Stash. Ditarik ke hari ini memulai hitungan dari nol, dan dimajukan tidak dihitung.
+- Tugas dari periode lalu yang belum selesai muncul di "Belum beres" pada tab Hari ini, tidak dipindahkan diam-diam. Acara yang lewat tidak termasuk.
+- Catatan Stash bisa dijadikan tugas. Catatannya diarsipkan dan tetap terhubung. Tugas yang disimpan kembali ke Stash mengeluarkan catatan asalnya dari arsip.
 
 ### Rutinitas
 - Pengganti "mandatory task", terpisah dari tugas biasa. Frekuensi harian, mingguan, atau bulanan.
@@ -66,18 +68,17 @@ Ini keadaan normal, bukan kesalahan. Semua tampilan target mengikuti aturan beri
 
 ## Stash: catatan
 - Wajib hanya isi teks. Tidak ada judul terpisah: baris pertama menjadi judul di daftar.
-- Tombol Catat punya dua pilihan, Uang dan Catatan. Dari halaman Stash yang terbuka langsung Catatan.
+- Tombol Catat punya tiga pilihan: Uang, Tugas, dan Catatan. Yang terbuka mengikuti fitur yang sedang dibuka.
 - Satu catatan punya paling banyak satu label, misalnya ide, tonton, beli, atau jelajahi. Label dibuat pengguna. Tidak ada folder.
 - Inbox berisi catatan tanpa label yang belum diarsipkan. Menghapus label mengembalikan catatannya ke Inbox.
 - Pencarian mencakup seluruh teks, termasuk arsip. Catatan cocok jika memuat semua kata yang dicari.
 - Catatan bisa disematkan dan diarsipkan. Hapus permanen hanya dari arsip.
 - Catatan yang lebih dari 7 hari di Inbox ditawarkan untuk ditinjau: beri label, arsipkan, atau lewati seminggu.
-- Mulai 0.4: catatan bisa dijadikan tugas Rhythm. Catatan asal tetap terhubung.
 
 ## Umum
 - Home: sisa uang per pos, tugas dan rutinitas hari ini, tombol `+`.
 - Login satu pemilik. Pendaftaran umum ditutup.
-- Ekspor data ke file. Tersedia untuk transaksi Flow sejak 0.2 dan catatan Stash sejak 0.3 (CSV).
+- Ekspor data ke file. Tersedia untuk transaksi Flow sejak 0.2, catatan Stash sejak 0.3, dan tugas Rhythm sejak 0.4 (CSV).
 - Halaman Versions: nomor versi, tanggal, dan perubahan, dibaca dari `CHANGELOG.md`.
 
 ## Di luar cakupan sekarang
